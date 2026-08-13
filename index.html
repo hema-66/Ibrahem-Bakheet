@@ -1,351 +1,283 @@
-<!doctype html>
+--- START OF FILE ---
+<!DOCTYPE html>
 <html lang="ar" dir="rtl" class="scroll-smooth">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>إبراهيم بخيت — عرض الطلاب الخاص</title>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كورس Thumbnail Master | إبراهيم بخيت</title>
 
-    <!-- Google Fonts: Cairo (Weights: 300, 400, 700, 900) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
-    
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              brand: "#39ff14",
-              darker: "#050505",
-              card: "#0d0d0d",
-            },
-            fontFamily: {
-              cairo: ["Cairo", "sans-serif"],
-            }
-          }
-        }
-      }
-    </script>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;500;700;900&display=swap" rel="stylesheet" />
 
-    <style>
-      body {
-        font-family: 'Cairo', sans-serif;
-        background-color: #050505;
-        color: #ffffff;
-      }
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: "#39ff14",
+            ai: "#8b5cf6",
+            dark: "#050505",
+            surface: "#0f0f10",
+          },
+          fontFamily: { cairo: ["Cairo", "sans-serif"] },
+        },
+      },
+    };
+  </script>
 
-      /* تنسيق الخطوط المطلوب: Bold للعناوين و Light للنصوص */
-      .heading-bold { font-weight: 900; letter-spacing: -0.02em; }
-      .text-light { font-weight: 300; color: #a1a1aa; }
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: #050505;
+      color: #fff;
+    }
+    .glass {
+      background: rgba(15, 15, 16, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+    }
+    .neon-text { text-shadow: 0 0 15px rgba(57, 255, 20, 0.4); }
+    .neon-ai { text-shadow: 0 0 15px rgba(139, 92, 246, 0.6); }
+    .btn-gradient {
+      background: linear-gradient(90deg, #39ff14, #00f2fe);
+      transition: all 0.3s ease;
+    }
+    .btn-gradient:hover { transform: scale(1.05); box-shadow: 0 0 30px rgba(57, 255, 20, 0.3); }
+    .thumb { aspect-ratio: 16 / 9; width: 100%; overflow: hidden; border-radius: 1rem; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .thumb:hover img { transform: scale(1.05); }
+    .ai-border { border: 2px solid #8b5cf6; box-shadow: 0 0 20px rgba(139, 92, 246, 0.2); }
+  </style>
+</head>
 
-      .glow-green {
-        box-shadow: 0 0 30px rgba(57, 255, 20, 0.15);
-      }
+<body class="selection:bg-brand selection:text-black">
 
-      .gradient-border {
-        background: linear-gradient(to bottom right, rgba(57, 255, 20, 0.3), transparent);
-      }
-
-      /* Testimonials Marquee */
-      @keyframes marquee {
-        0% { transform: translateX(0); }
-        100% { transform: translateX(-50%); }
-      }
-      .animate-marquee { display: flex; width: max-content; animation: marquee 25s linear infinite; }
-      
-      .scroll-mask {
-        mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-      }
-    </style>
-  </head>
-  <body class="selection:bg-brand selection:text-black">
-
-    <!-- شريط الإلحاح (24 ساعة) -->
-    <div class="bg-brand text-black py-2 px-4 text-center sticky top-0 z-[100] font-bold text-sm">
-      <span>🔥 عرض خاص للطلاب: خصم 75% ينتهي خلال: </span>
-      <span id="countdown" class="font-black underline">23:59:59</span>
+  <!-- Navbar -->
+  <nav class="fixed w-full z-50 top-0 py-4 px-4">
+    <div class="max-w-7xl mx-auto flex justify-between items-center glass rounded-full px-6 py-3">
+      <a href="#" class="font-black text-xl tracking-tighter">IBRAHEM<span class="text-brand">.BAKHEET</span></a>
+      <a href="#pricing" class="bg-brand text-black px-6 py-2 rounded-full font-black text-sm hover:bg-white transition">اشترك الآن</a>
     </div>
+  </nav>
 
-    <!-- الهيدر (الاسم والترحيب) -->
-    <nav class="max-w-6xl mx-auto px-6 py-10 flex justify-between items-center">
-      <div class="flex flex-col">
-        <span class="heading-bold text-2xl uppercase tracking-tighter">IBRAHEM<span class="text-brand">.BAKHEET</span></span>
-        <span class="text-[10px] text-zinc-500 font-bold tracking-widest uppercase">Digital Artist & Mentor</span>
+  <!-- Hero Section -->
+  <header class="min-h-screen flex items-center justify-center text-center px-4 pt-20 relative overflow-hidden">
+    <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-brand/10 rounded-full blur-[120px]"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-ai/10 rounded-full blur-[120px]"></div>
+    
+    <div class="max-w-4xl z-10">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-brand text-sm font-bold mb-6">
+        <span class="relative flex h-3 w-3"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand opacity-75"></span><span class="relative inline-flex rounded-full h-3 w-3 bg-brand"></span></span>
+        كورس صناعة الثمنيل الأقوى لعام 2026
       </div>
-      <a href="#booking" class="bg-white/5 border border-white/10 px-6 py-2 rounded-full text-xs font-bold hover:bg-brand hover:text-black transition-all">احجز مقعدك</a>
-    </nav>
-
-    <!-- Hero Section -->
-    <section class="max-w-5xl mx-auto px-6 pt-10 pb-24 text-center">
-      <div class="inline-block bg-brand/10 text-brand px-4 py-1 rounded-full text-xs font-bold mb-6">عرض الطلاب المحدود 🎓</div>
-      <h1 class="heading-bold text-5xl md:text-7xl mb-8 leading-[1.1]">
-        حوّل شغفك لمهنة حقيقية <br/> بـ <span class="text-brand">1000 جنيه</span> بس.
+      <h1 class="text-5xl md:text-7xl font-black leading-tight mb-6">
+        غيّر اللعبة وتعلم <br>
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand to-ai neon-ai">Thumbnail & AI Master</span>
       </h1>
-      <p class="text-light text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
-        مع <span class="text-white font-bold">إبراهيم بخيت</span>، مش بس هتتعلم تصميم، إنت هتمتلك مهارة "صناعة الثمنيل" بالذكاء الاصطناعي اللي السوق محتاجها دلوقتي.
+      <p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
+        من أساسيات الجرافيك الأكاديمية لحد ما تعمل ثمنيل كامل بالذكاء الاصطناعي.. هتعرف الأسرار اللي بتخلي المشاهد يضغط "كليك" غصب عنه.
       </p>
       <div class="flex flex-col md:flex-row gap-4 justify-center">
-        <button onclick="scrollToSection('booking')" class="bg-brand text-black heading-bold px-10 py-5 rounded-2xl text-xl hover:scale-105 transition-transform glow-green">سجل الآن (1000ج)</button>
-        <button onclick="scrollToSection('curriculum')" class="bg-zinc-900 text-white font-bold px-10 py-5 rounded-2xl text-xl border border-white/5">ماذا ستتعلم؟</button>
+        <a href="#pricing" class="btn-gradient text-black px-10 py-5 rounded-2xl font-black text-xl">احجز مكانك - خصم 60% 🔥</a>
+        <a href="#course-path" class="bg-white/5 border border-white/10 hover:bg-white/10 px-10 py-5 rounded-2xl font-black text-xl transition">إيه اللي هتعلمه؟</a>
       </div>
-    </section>
+    </div>
+  </header>
 
-    <!-- ماذا ستتعلم؟ (تنسيق التكست المطلب) -->
-    <section id="curriculum" class="py-24 bg-card/30 border-y border-white/5">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="mb-16">
-          <h2 class="heading-bold text-4xl mb-4 text-brand">ماذا ستتعلم؟</h2>
-          <p class="text-light text-lg italic">المنهج الذي سينقلك من الهواية إلى الاحتراف المالي</p>
+  <!-- Course Path -->
+  <section id="course-path" class="py-24 px-4 bg-[#080808]">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-black mb-4">خريطة الطريق للاحتراف 🗺️</h2>
+        <p class="text-gray-400">رحلة من الصفر لحد ما تبقى "Thumbnail Artist" مطلوب في السوق.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Step 1 -->
+        <div class="glass p-8 rounded-3xl relative overflow-hidden border-r-4 border-brand">
+          <span class="text-5xl font-black opacity-10 absolute top-4 left-4">01</span>
+          <h3 class="text-2xl font-black text-brand mb-4">أساسيات الأكاديمية</h3>
+          <p class="text-gray-300 leading-relaxed text-sm">قبل ما تفتح فوتوشوب، لازم تفهم "قواعد اللعبة". هتعلمك أساسيات تصميم الجرافيك الأكاديمية، توزيع العناصر، سيكولوجية الألوان، وإزاي تفكر كمصمم محترف مش مجرد ببرمج أداة.</p>
         </div>
 
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          
-          <!-- Item 1 -->
-          <div class="group">
-            <div class="flex items-start gap-4">
-              <span class="text-brand text-2xl mt-1"><i class="fa-solid fa-circle-check"></i></span>
-              <div>
-                <h3 class="heading-bold text-xl mb-1 group-hover:text-brand transition-colors text-white">استخدام أدوات الـ AI</h3>
-                <p class="text-light text-sm leading-relaxed">هتعرف إزاي تسخر الذكاء الاصطناعي في شغلك عشان تنجز في دقايق بدل ما تضيع ساعات في الشغل اليدوي.</p>
-              </div>
-            </div>
-          </div>
+        <!-- Step 2 -->
+        <div class="glass p-8 rounded-3xl relative overflow-hidden border-r-4 border-white/20">
+          <span class="text-5xl font-black opacity-10 absolute top-4 left-4">02</span>
+          <h3 class="text-2xl font-black mb-4">تكتيكات الدمج (Manipulation)</h3>
+          <p class="text-gray-300 leading-relaxed text-sm">هطبق معايا "خطوة بخطوة" من الصفر. هنعرف كل تريكات الدمج، قص الشخصيات باحتراف، ظبط الإضاءة والظلال عشان تطلع صورة واقعية ومريحة للعين.</p>
+        </div>
 
-          <!-- Item 2 -->
-          <div class="group">
-            <div class="flex items-start gap-4">
-              <span class="text-brand text-2xl mt-1"><i class="fa-solid fa-circle-check"></i></span>
-              <div>
-                <h3 class="heading-bold text-xl mb-1 group-hover:text-brand transition-colors text-white">تثبيت نفس الشخصية</h3>
-                <p class="text-light text-sm leading-relaxed">أكبر تحدي للمصممين! هتتعلم إزاي تحافظ على ملامح الشخصية في أي صورة أو وضعية جديدة باحترافية.</p>
-              </div>
-            </div>
-          </div>
+        <!-- Step 3 -->
+        <div class="glass p-8 rounded-3xl relative overflow-hidden border-r-4 border-yellow-500">
+          <span class="text-5xl font-black opacity-10 absolute top-4 left-4">03</span>
+          <h3 class="text-2xl font-black text-yellow-500 mb-4">سوق المدرسين (The Huge Market)</h3>
+          <p class="text-gray-300 leading-relaxed text-sm">مستوى خاص بـ "ثمنيلات المدرسين" والمنصات التعليمية. إزاي تعمل تصميم يجمع بين الوقار والاحترافية وفي نفس الوقت يشد الطالب وسط مئات الفيديوهات.</p>
+        </div>
 
-          <!-- Item 3 -->
-          <div class="group">
-            <div class="flex items-start gap-4">
-              <span class="text-brand text-2xl mt-1"><i class="fa-solid fa-circle-check"></i></span>
-              <div>
-                <h3 class="heading-bold text-xl mb-1 group-hover:text-brand transition-colors text-white">تصميم كامل بالذكاء الاصطناعي</h3>
-                <p class="text-light text-sm leading-relaxed">من الصفر تماماً، هتعمل "ثمنيل" كامل بجودة سينمائية باستخدام قوة الـ AI فقط.</p>
-              </div>
-            </div>
-          </div>
+        <!-- Step 4 -->
+        <div class="glass p-8 rounded-3xl relative overflow-hidden border-r-4 border-blue-500">
+          <span class="text-5xl font-black opacity-10 absolute top-4 left-4">04</span>
+          <h3 class="text-2xl font-black text-blue-500 mb-4">أسرار اليوتيوبرز (Pro Style)</h3>
+          <p class="text-gray-300 leading-relaxed text-sm">هنشرح أساليب أكبر صناع المحتوى (زي مستر بيست وغيره). إزاي بيختاروا التعبيرات، المبالغة في العناصر، وتوزيع الإضاءة "السينمائي" اللي بيحقق ملايين المشاهدات.</p>
+        </div>
 
-          <!-- Item 4 -->
-          <div class="group">
-            <div class="flex items-start gap-4">
-              <span class="text-brand text-2xl mt-1"><i class="fa-solid fa-circle-check"></i></span>
-              <div>
-                <h3 class="heading-bold text-xl mb-1 group-hover:text-brand transition-colors text-white">التصميم الصح بدون عشوائية</h3>
-                <p class="text-light text-sm leading-relaxed">هتتعلم القواعد الأكاديمية للتصميم، التكوين، وتوزيع الكتل عشان عين المشاهد تنجذب فوراً.</p>
-              </div>
-            </div>
+        <!-- Step 5 (AI - Highlighted) -->
+        <div class="glass p-8 rounded-3xl relative overflow-hidden ai-border md:col-span-2">
+          <div class="flex items-center gap-4 mb-4">
+            <h3 class="text-3xl font-black text-ai neon-ai">مستوى ثورة الـ AI 🤖</h3>
+            <span class="bg-ai/20 text-ai text-xs px-3 py-1 rounded-full font-bold animate-pulse">Game Changer</span>
           </div>
-
-          <!-- Item 5 -->
-          <div class="group">
-            <div class="flex items-start gap-4">
-              <span class="text-brand text-2xl mt-1"><i class="fa-solid fa-circle-check"></i></span>
-              <div>
-                <h3 class="heading-bold text-xl mb-1 group-hover:text-brand transition-colors text-white">الألوان والخطوط الاحترافية</h3>
-                <p class="text-light text-sm leading-relaxed">هنعرفك سر اختيار التدرجات اللونية والخطوط اللي بتخلي التصميم "بينطق" وواضح.</p>
-              </div>
-            </div>
+          <div class="grid md:grid-cols-2 gap-6 text-sm text-gray-300">
+            <ul class="space-y-3">
+              <li class="flex items-center gap-2"><i class="fas fa-check text-ai"></i> إزاي تعمل ثمنيل كامل بالذكاء الاصطناعي.</li>
+              <li class="flex items-center gap-2"><i class="fas fa-check text-ai"></i> أسرار كتابة البرومبت (Prompt) اللي بتطلع نتائج جبارة.</li>
+              <li class="flex items-center gap-2"><i class="fas fa-check text-ai"></i> إزاي تختار الصورة المناسبة لفكرة الفيديو.</li>
+            </ul>
+            <ul class="space-y-3">
+              <li class="flex items-center gap-2"><i class="fas fa-check text-ai"></i> دمج الـ AI مع الشغل اليدوي (Hybrid Workflow).</li>
+              <li class="flex items-center gap-2"><i class="fas fa-check text-ai"></i> تطبيقات عملية حية قدامك عشان تشوف النتيجة.</li>
+              <li class="flex items-center gap-2"><i class="fas fa-check text-ai"></i> حل مشاكل الـ AI وتعديلها بالفوتوشوب.</li>
+            </ul>
           </div>
-
-          <!-- Item 6 -->
-          <div class="group">
-            <div class="flex items-start gap-4">
-              <span class="text-brand text-2xl mt-1"><i class="fa-solid fa-circle-check"></i></span>
-              <div>
-                <h3 class="heading-bold text-xl mb-1 group-hover:text-brand transition-colors text-white">الدمج والريتاتش (Retouch)</h3>
-                <p class="text-light text-sm leading-relaxed">إزاي تخلي العناصر المختلفة تبان قطعة واحدة من خلال الإضاءة والظلال ومعالجة الوجوه.</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Item 7 -->
-          <div class="group border-t border-brand/20 pt-6">
-            <div class="flex items-start gap-4">
-              <span class="text-brand text-2xl mt-1"><i class="fa-solid fa-briefcase"></i></span>
-              <div>
-                <h3 class="heading-bold text-xl mb-1 group-hover:text-brand transition-colors text-white">بناء بورتفوليو قوي</h3>
-                <p class="text-light text-sm leading-relaxed">هنعلمك إزاي تعرض شغلك في معرض أعمال (Portfolio) يخلي العميل يثق فيك ويطلبك بالاسم.</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Item 8 -->
-          <div class="group border-t border-brand/20 pt-6">
-            <div class="flex items-start gap-4">
-              <span class="text-brand text-2xl mt-1"><i class="fa-solid fa-comments-dollar"></i></span>
-              <div>
-                <h3 class="heading-bold text-xl mb-1 group-hover:text-brand transition-colors text-white">التواصل وجلب العملاء</h3>
-                <p class="text-light text-sm leading-relaxed">الطريقة العملية لمراسلة اليوتيوبرز وصناع المحتوى وإزاي تجيب أول شغلانة ليك.</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Item 9 -->
-          <div class="group border-t border-brand/20 pt-6">
-            <div class="flex items-start gap-4">
-              <span class="text-brand text-2xl mt-1"><i class="fa-solid fa-money-bill-trend-up"></i></span>
-              <div>
-                <h3 class="heading-bold text-xl mb-1 group-hover:text-brand transition-colors text-white">تسعير الشغل وتحقيق الدخل</h3>
-                <p class="text-light text-sm leading-relaxed">هتعرف تسعر مجهودك صح وتبدأ تحقق دخل مادي مستمر من مهارة التصميم.</p>
-              </div>
-            </div>
-          </div>
-
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- آراء الطلبة السابقة -->
-    <section class="py-24 overflow-hidden">
-        <div class="max-w-6xl mx-auto px-6 mb-12">
-            <h2 class="heading-bold text-4xl">آراء طلابنا <span class="text-brand">السابقين</span></h2>
-            <p class="text-light mt-2">قصص نجاح حقيقية لطلاب بدؤوا من الصفر</p>
+  <!-- Applications (Gallery) -->
+  <section id="applications" class="py-24 px-4 bg-dark">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-black mb-4 underline decoration-brand underline-offset-8 text-white">تطبيقات عملية (شغل حقيقي) ⚡</h2>
+        <p class="text-gray-400 mt-4">دي نتايج حقيقية هتقدر تعمل زيها وأحسن بعد الكورس.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- New Images First -->
+        <div class="thumb group relative">
+          <img src="https://i.postimg.cc/xd6SHG8P/ybsbsyb.jpg" alt="تصميم ثمنيل جديد" class="clickable-image">
+          <div class="absolute inset-0 bg-brand/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+            <span class="bg-black text-brand px-4 py-2 rounded-lg font-black">جديد 🔥</span>
+          </div>
         </div>
-
-        <div class="scroll-mask relative">
-            <div class="animate-marquee flex gap-8">
-                <!-- Card 1 -->
-                <div class="w-[400px] bg-zinc-900/50 p-8 rounded-3xl border border-white/5 flex flex-col justify-between">
-                    <p class="text-light italic text-sm leading-relaxed mb-6">"بصراحة مكنتش متخيل إن الـ AI ممكن يوصلني للمستوى ده في وقت قليل. إبراهيم بخيت بيبسط المعلومة جداً."</p>
-                    <div class="flex items-center gap-4 border-t border-white/5 pt-4">
-                        <div class="w-10 h-10 bg-brand/20 rounded-full flex items-center justify-center font-bold text-brand text-xs">أ.م</div>
-                        <div>
-                            <p class="font-bold text-sm">أحمد محمد</p>
-                            <p class="text-[10px] text-zinc-500">طالب في الكورس</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Card 2 -->
-                <div class="w-[400px] bg-zinc-900/50 p-8 rounded-3xl border border-white/5 flex flex-col justify-between">
-                    <p class="text-light italic text-sm leading-relaxed mb-6">"دروس جلب العملاء لوحدها تساوي تمن الكورس 10 مرات. قدرت أجيب أول عميل يوتيوبر بعد أسبوعين بس."</p>
-                    <div class="flex items-center gap-4 border-t border-white/5 pt-4">
-                        <div class="w-10 h-10 bg-brand/20 rounded-full flex items-center justify-center font-bold text-brand text-xs">س.ع</div>
-                        <div>
-                            <p class="font-bold text-sm">سارة علي</p>
-                            <p class="text-[10px] text-zinc-500">Freelance Designer</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Card 3 -->
-                <div class="w-[400px] bg-zinc-900/50 p-8 rounded-3xl border border-white/5 flex flex-col justify-between">
-                    <p class="text-light italic text-sm leading-relaxed mb-6">"تثبيت الشخصية كان عقدة حياتي، الكورس ده حلها بطريقة عبقرية. شكراً إبراهيم!"</p>
-                    <div class="flex items-center gap-4 border-t border-white/5 pt-4">
-                        <div class="w-10 h-10 bg-brand/20 rounded-full flex items-center justify-center font-bold text-brand text-xs">م.إ</div>
-                        <div>
-                            <p class="font-bold text-sm">محمود إبراهيم</p>
-                            <p class="text-[10px] text-zinc-500">Content Creator</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Duplicate for Loop -->
-                <div class="w-[400px] bg-zinc-900/50 p-8 rounded-3xl border border-white/5 flex flex-col justify-between">
-                    <p class="text-light italic text-sm leading-relaxed mb-6">"بصراحة مكنتش متخيل إن الـ AI ممكن يوصلني للمستوى ده في وقت قليل. إبراهيم بخيت بيبسط المعلومة جداً."</p>
-                    <div class="flex items-center gap-4 border-t border-white/5 pt-4">
-                        <div class="w-10 h-10 bg-brand/20 rounded-full flex items-center justify-center font-bold text-brand text-xs">أ.م</div>
-                        <div>
-                            <p class="font-bold text-sm">أحمد محمد</p>
-                            <p class="text-[10px] text-zinc-500">طالب في الكورس</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="thumb group relative">
+          <img src="https://i.postimg.cc/QNyHnkzH/Layer-9.jpg" alt="تصميم ثمنيل احترافي" class="clickable-image">
+          <div class="absolute inset-0 bg-brand/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+            <span class="bg-black text-brand px-4 py-2 rounded-lg font-black">تطبيق دمج</span>
+          </div>
         </div>
-    </section>
+        <!-- Rest of gallery -->
+        <div class="thumb"><img src="https://i.postimg.cc/wjQbDqDL/twbz.jpg" class="clickable-image"></div>
+        <div class="thumb"><img src="https://i.postimg.cc/k57tr8Qg/khals.jpg" class="clickable-image"></div>
+        <div class="thumb"><img src="https://i.postimg.cc/52W6Dw3n/Untitled.jpg" class="clickable-image"></div>
+        <div class="thumb"><img src="https://i.postimg.cc/FRTPj35N/image.jpg" class="clickable-image"></div>
+      </div>
+    </div>
+  </section>
 
-    <!-- النتيجة النهائية (صورة أو قسم بصري) -->
-    <section class="py-24 max-w-6xl mx-auto px-6">
-        <div class="bg-gradient-to-r from-brand/20 to-transparent rounded-[3rem] p-12 md:p-20 text-center border border-white/5 relative overflow-hidden">
-            <div class="absolute top-0 right-0 p-4 opacity-10 text-8xl heading-bold">RESULT</div>
-            <h2 class="heading-bold text-4xl md:text-6xl mb-8">دي النتيجة اللي <span class="text-brand">هتوصلها</span></h2>
-            <p class="text-light text-lg mb-12 max-w-xl mx-auto italic">هتقدر تطلع تصاميم ثمنيل تنافس العالمية، وتجذب عين المشاهد من أول ثانية.</p>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div class="aspect-video bg-zinc-800 rounded-2xl border border-white/10 overflow-hidden">
-                    <img src="https://i.postimg.cc/wjQbDqDL/twbz.jpg" class="w-full h-full object-cover">
-                </div>
-                <div class="aspect-video bg-zinc-800 rounded-2xl border border-white/10 overflow-hidden">
-                    <img src="https://i.postimg.cc/k57tr8Qg/khals.jpg" class="w-full h-full object-cover">
-                </div>
-                <div class="aspect-video bg-zinc-800 rounded-2xl border border-white/10 overflow-hidden">
-                    <img src="https://i.postimg.cc/Gh20LsDH/2942ae27-7653-4360-bd68-69c79fd79ea2.jpg" class="w-full h-full object-cover">
-                </div>
-                <div class="aspect-video bg-zinc-800 rounded-2xl border border-white/10 overflow-hidden">
-                    <img src="https://i.postimg.cc/mkLvFP5k/86774478-08d1-406b-b5ca-84fd62b4af05.jpg" class="w-full h-full object-cover">
-                </div>
-            </div>
+  <!-- Testimonials (Keeping as requested) -->
+  <section id="testimonials" class="py-24 px-4 bg-[#080808]">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-4xl font-black mb-12">قالوا إيه عن الكورس؟ ⭐</h2>
+      <div class="glass p-8 md:p-12 rounded-[3rem] italic text-gray-200 text-lg leading-relaxed border-t-4 border-brand">
+        "الكورس ده حرفياً غير تفكيري في التصميم.. إبراهيم مش بيعلمك أدوات، هو بيعلمك إزاي تطلع فكرة تنجح الفيديو. حتة الـ AI في الكورس خلتني أخلص شغلي في نص الوقت وبجودة خيالية."
+        <div class="mt-6 flex items-center justify-center gap-3 not-italic">
+          <div class="w-12 h-12 rounded-full bg-brand/20"></div>
+          <div class="text-right">
+            <p class="font-black">أحد طلابنا المتميزين</p>
+            <p class="text-xs text-brand tracking-widest">THUMBNAIL DESIGNER</p>
+          </div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- قسم الحجز والدفع -->
-    <section id="booking" class="py-24 max-w-3xl mx-auto px-6">
-        <div class="bg-white text-black p-12 rounded-[3rem] text-center shadow-2xl relative">
-            <div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-black text-brand heading-bold px-6 py-2 rounded-full text-sm">عرض الـ 24 ساعة</div>
-            <h2 class="heading-bold text-4xl mb-2">احجز مكانك الآن</h2>
-            <p class="font-bold text-zinc-500 mb-8 underline decoration-brand underline-offset-4">السعر للطلاب: 1000 جنيه بدلاً من 4000</p>
-            
-            <div class="bg-zinc-100 p-6 rounded-2xl mb-8">
-                <p class="text-xs font-bold text-zinc-400 mb-2 uppercase">رقم فودافون كاش</p>
-                <span class="heading-bold text-3xl block mb-4 select-all">01025199409</span>
-                <p class="text-[10px] text-zinc-500 leading-relaxed">
-                    ⚠️ يرجى تحويل مبلغ <strong class="text-black">1020 جنيه</strong> (السعر + رسوم التحويل).
-                </p>
-            </div>
-
-            <button onclick="redirToWhatsapp()" class="w-full bg-black text-brand heading-bold py-5 rounded-2xl text-xl flex items-center justify-center gap-3 hover:bg-zinc-800 transition-colors">
-                <i class="fa-brands fa-whatsapp text-2xl"></i>
-                إرسال الإيصال وتأكيد الحجز
-            </button>
-            <p class="text-[10px] mt-4 text-zinc-400 font-bold">بمجرد إرسال الإيصال، سيتم تفعيل حسابك فوراً.</p>
+  <!-- Pricing -->
+  <section id="pricing" class="py-24 px-4 relative overflow-hidden">
+    <div class="max-w-2xl mx-auto glass rounded-[3rem] p-10 md:p-16 border-2 border-brand text-center relative z-10">
+      <span class="bg-brand text-black font-black px-6 py-2 rounded-full text-sm">عرض محدود للشباب 🚀</span>
+      <h2 class="text-4xl font-black mt-8 mb-4">ابدأ رحلتك النهاردة</h2>
+      
+      <div class="flex flex-col items-center my-8">
+        <span class="text-gray-500 line-through text-2xl">5000 جنيه</span>
+        <div class="flex items-baseline gap-2">
+          <span class="text-7xl font-black text-white">2000</span>
+          <span class="text-brand text-2xl font-bold">جنية</span>
         </div>
-    </section>
+        <div class="mt-2 text-gray-400 bg-white/5 px-4 py-1 rounded-full border border-white/10">
+          أو ما يعادل <span class="text-white font-bold">40 دولار</span> فقط
+        </div>
+      </div>
 
-    <footer class="py-12 text-center text-zinc-600 border-t border-white/5">
-        <p class="text-xs font-bold uppercase tracking-widest">© 2026 IBRAHEM BAKHEET - DIGITAL MENTORSHIP</p>
-    </footer>
+      <div class="space-y-4 mb-10">
+        <div class="flex items-center gap-3 text-right bg-white/5 p-4 rounded-2xl">
+          <i class="fas fa-check-circle text-brand text-xl"></i>
+          <p class="text-sm">وصول لجميع المستويات (بما في ذلك الـ AI)</p>
+        </div>
+        <div class="flex items-center gap-3 text-right bg-white/5 p-4 rounded-2xl">
+          <i class="fas fa-check-circle text-brand text-xl"></i>
+          <p class="text-sm">دعم ومتابعة مباشرة على جروب خاص</p>
+        </div>
+      </div>
 
-    <script>
-      // عداد تنازلي 24 ساعة
-      function startCountdown() {
-        let deadline = localStorage.getItem('ib_deadline');
-        if (!deadline) {
-          deadline = Date.now() + (24 * 60 * 60 * 1000);
-          localStorage.setItem('ib_deadline', deadline);
-        }
+      <!-- Payment Methods -->
+      <div class="mb-8">
+        <p class="text-gray-400 text-xs mb-4 uppercase tracking-widest">طرق الدفع المتاحة</p>
+        <div class="flex justify-center items-center gap-6 opacity-80">
+          <div class="flex flex-col items-center gap-1">
+            <i class="fas fa-mobile-screen text-2xl text-red-500"></i>
+            <span class="text-[10px]">Vodafone Cash</span>
+          </div>
+          <div class="flex flex-col items-center gap-1">
+            <i class="fab fa-paypal text-2xl text-blue-500"></i>
+            <span class="text-[10px]">PayPal</span>
+          </div>
+        </div>
+      </div>
 
-        setInterval(() => {
-          let now = Date.now();
-          let diff = deadline - now;
-          if (diff <= 0) {
-            deadline = Date.now() + (24 * 60 * 60 * 1000);
-            localStorage.setItem('ib_deadline', deadline);
-          }
-          let h = Math.floor(diff / (1000 * 60 * 60));
-          let m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-          let s = Math.floor((diff % (1000 * 60)) / 1000);
-          document.getElementById('countdown').innerText = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
-        }, 1000);
+      <a href="https://api.whatsapp.com/send?phone=201025199409&text=أنا مهتم بالاشتراك في كورس Thumbnail Master (عرض الـ 2000 ج)." 
+         class="block w-full btn-gradient text-black font-black text-2xl py-6 rounded-3xl">
+         اشترك عبر واتساب <i class="fab fa-whatsapp ml-2"></i>
+      </a>
+      <p class="text-gray-500 text-xs mt-6">جميع الحقوق محفوظة © 2026 إبراهيم بخيت</p>
+    </div>
+  </section>
+
+  <!-- Image Modal (for zooming) -->
+  <div id="imageModal" class="fixed inset-0 bg-black/95 z-[100] hidden items-center justify-center p-4 backdrop-blur-xl">
+    <button id="closeModal" class="absolute top-10 right-10 text-white text-4xl hover:text-brand transition">&times;</button>
+    <img id="modalImg" src="" class="max-w-full max-h-[90vh] rounded-2xl shadow-2xl">
+  </div>
+
+  <script>
+    // Image Zoom Logic
+    const modal = document.getElementById('imageModal');
+    const modalImg = document.getElementById('modalImg');
+    const closeBtn = document.getElementById('closeModal');
+
+    document.querySelectorAll('.clickable-image').forEach(img => {
+      img.addEventListener('click', () => {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        modalImg.src = img.src;
+      });
+    });
+
+    closeBtn.onclick = () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    modal.onclick = (e) => {
+      if(e.target === modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
       }
-      startCountdown();
+    };
+  </script>
 
-      function scrollToSection(id) {
-        document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
-      }
-
-      function redirToWhatsapp() {
-        const msg = `أهلاً يا فنان، حابب أشترك في عرض الطلاب (1000ج).
-حولّت المبلغ على رقمك 01025199409 ومعايا صورة الإيصال.
-محتاج أبدأ أتعلم الـ AI وأدخل مجال الثمنيل فوراً ✔️`;
-        window.open(`https://wa.me/201025199409?text=${encodeURIComponent(msg)}`, '_blank');
-      }
-    </script>
-  </body>
+</body>
 </html>
+--- END OF FILE ---
