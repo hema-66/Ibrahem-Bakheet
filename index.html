@@ -1,934 +1,130 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="scroll-smooth">
+<html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>كورس تصميم الصور المصغرة (Thumbnail Master) | إبراهيم بخيت</title>
-
-  <!-- ===================================================================== -->
-  <!-- ⚙️ قسم الإعدادات السريعة (CONFIG)                                       -->
-  <!-- ===================================================================== -->
-  <script>
-    const CONFIG = {
-      whatsappNumber: "201025199409",
-      enrollMessage: "أهلاً، عايز أشترك في كورس Thumbnail Master",
-      inquiryMessage: "أهلاً مستر إبراهيم، عندي استفسار بخصوص كورس Thumbnail Master",
-      offerEndDate: "2026-10-20T23:59:59",
-      currentPrice: "2000",
-      oldPrice: "4000",
-      currency: "جنيه",
-      guaranteeText: "🔒 تفعيل فوري للكورس وجروب الدعم بعد الدفع مباشرة — مع متابعة شخصية مني خطوة بخطوة لحد ما تطلع شغل احترافي.",
-      testimonials: [
-        {
-          name: "أحمد محمد",
-          role: "مصمم جرافيك — خريج الكورس",
-          avatar: "https://ui-avatars.com/api/?name=A+M&background=39ff14&color=000&bold=true"
-        },
-        {
-          name: "كريم طارق",
-          role: "مصمم ثمنيلات يوتيوب",
-          avatar: "https://ui-avatars.com/api/?name=K+T&background=39ff14&color=000&bold=true"
-        },
-        {
-          name: "عمر حسن",
-          role: "صانع محتوى ومصمم",
-          avatar: "https://ui-avatars.com/api/?name=O+H&background=39ff14&color=000&bold=true"
-        }
-      ]
-    };
-  </script>
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-
-  <!-- Google Fonts: IBM Plex Sans Arabic (Weights 300, 400, 500, 600, 700) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: "#39ff14",
-            dark: "#070707",
-            surface: "#0f0f10",
-            ink: "#eaeaea",
-          },
-          fontFamily: {
-            sans: ["IBM Plex Sans Arabic", "sans-serif"],
-          },
-        },
-      },
-    };
-  </script>
-
-  <style>
-    :root {
-      --bg: #060606;
-      --card: rgba(18, 18, 20, 0.78);
-      --border: rgba(255, 255, 255, 0.09);
-      --brand: #39ff14;
-      --space-sm: 16px;
-      --space-md: 24px;
-      --space-lg: 32px;
-      --space-xl: 48px;
-    }
-
-    body {
-      font-family: 'IBM Plex Sans Arabic', sans-serif;
-      background:
-        radial-gradient(1100px 550px at 80% 0%, rgba(57, 255, 20, 0.10), transparent 55%),
-        radial-gradient(900px 500px at 0% 90%, rgba(57, 255, 20, 0.06), transparent 55%),
-        linear-gradient(180deg, #050505 0%, #070707 40%, #050505 100%);
-      color: #ffffff;
-      overflow-x: hidden;
-      font-size: 16px;
-      line-height: 1.7;
-      text-align: start;
-    }
-
-    h1, h2, h3, h4, p, li, span, div {
-      text-align: start;
-    }
-
-    /* Scrollbar */
-    ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: #0a0a0a; }
-    ::-webkit-scrollbar-thumb { background: rgba(57, 255, 20, 0.8); border-radius: 8px; }
-
-    /* Glass Cards */
-    .glass {
-      background: var(--card);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: 0 0 0 1px rgba(57, 255, 20, 0.05) inset, 0 16px 50px rgba(0, 0, 0, 0.45);
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-      border-radius: 1.5rem;
-    }
-    .glass:hover {
-      border-color: rgba(57, 255, 20, 0.28);
-    }
-
-    /* Special Glow for AI Level */
-    .ai-card {
-      background: linear-gradient(145deg, rgba(57, 255, 20, 0.11) 0%, rgba(18, 18, 20, 0.88) 65%);
-      border: 1.5px solid rgba(57, 255, 20, 0.45);
-      box-shadow: 0 0 35px rgba(57, 255, 20, 0.12), 0 18px 50px rgba(0, 0, 0, 0.6);
-      border-radius: 1.5rem;
-      grid-column: 1 / -1;
-    }
-
-    .chip {
-      background: rgba(57, 255, 20, 0.10);
-      border: 1px solid rgba(57, 255, 20, 0.28);
-    }
-
-    .neon { text-shadow: 0 0 22px rgba(57, 255, 20, 0.30); }
-
-    .grid-dots {
-      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-      background-size: 22px 22px;
-      mask-image: radial-gradient(circle at 50% 40%, black 0%, transparent 70%);
-      opacity: 0.25;
-    }
-
-    .btn {
-      min-height: 56px;
-      box-shadow: 0 14px 40px rgba(57, 255, 20, 0.22);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
-    }
-    .btn:hover {
-      transform: translateY(-2px) scale(1.01);
-      box-shadow: 0 18px 50px rgba(57, 255, 20, 0.32);
-      filter: brightness(1.05);
-    }
-
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 20px rgba(57, 255, 20, 0.3); }
-      50% { box-shadow: 0 0 35px rgba(57, 255, 20, 0.6); }
-    }
-    .btn-pulse {
-      animation: pulseGlow 2.5s infinite ease-in-out;
-    }
-
-    .marquee-wrap {
-      overflow: hidden;
-      position: relative;
-      width: 100%;
-      mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
-      -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
-    }
-    .marquee-track {
-      display: flex;
-      gap: 16px;
-      width: max-content;
-      animation: marqueeScroll 38s linear infinite;
-    }
-    .marquee-track:hover {
-      animation-play-state: paused;
-    }
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-    .marquee-item {
-      width: 280px;
-      aspect-ratio: 16 / 9;
-      flex-shrink: 0;
-    }
-    @media (min-width: 768px) {
-      .marquee-item { width: 340px; }
-    }
-
-    .image-modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.92);
-      backdrop-filter: blur(10px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 10000;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.25s ease, visibility 0.25s ease;
-    }
-    .image-modal.active { opacity: 1; visibility: visible; }
-    .image-modal img {
-      max-width: 94vw;
-      max-height: 90vh;
-      object-fit: contain;
-      border-radius: 16px;
-      box-shadow: 0 0 55px rgba(57, 255, 20, 0.12);
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.55s ease, transform 0.55s ease;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .faq-answer {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.3s ease;
-    }
-
-    .section-title-bar {
-      width: 60px;
-      height: 3px;
-      background-color: var(--brand);
-      border-radius: 99px;
-      margin-top: 8px;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, ::before, ::after {
-        scroll-behavior: auto !important;
-        transition: none !important;
-        animation: none !important;
-      }
-      .reveal { opacity: 1 !important; transform: none !important; }
-      .marquee-wrap { overflow-x: auto; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كورس Thumbnail Master لتصميم ثمنيلات يوتيوب | إبراهيم بخيت</title>
+<meta name="description" content="اتعلم تصميم ثمنيلات يوتيوب مع إبراهيم بخيت: 80 درس عملي من الصفر لحد شغل العملاء، مع متابعة على شغلك.">
+<link rel="canonical" href="https://hema-66.github.io/Ibrahem-Bakheet/">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="كورس Thumbnail Master لتصميم ثمنيلات يوتيوب">
+<meta property="og:description" content="80 درس عملي، من الصفر لحد شغل العملاء.">
+<meta property="og:url" content="https://hema-66.github.io/Ibrahem-Bakheet/">
+<meta property="og:image" content="https://hema-66.github.io/Ibrahem-Bakheet/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230a5cff'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/tajarib-black.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/tajarib-regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/1-hero.css">
+<link rel="stylesheet" href="css/2-designs.css">
 </head>
-
-<body class="selection:bg-brand selection:text-black pb-20 md:pb-0">
-
-  <!-- ================= SIMPLIFIED NAVBAR ================= -->
-  <nav class="fixed w-full z-50 top-0 py-3" id="navbar">
-    <div class="max-w-[1200px] mx-auto px-4 md:px-6">
-      <div class="glass rounded-full px-5 md:px-7 py-2.5 flex justify-between items-center bg-black/75">
-        <a href="#" class="font-bold text-base md:text-lg tracking-wider text-white hover:text-brand transition-colors">
-          IBRAHEM<span class="text-brand neon">.BAKHEET</span>
-        </a>
-
-        <a href="#pricing" class="bg-brand text-black px-5 py-2 rounded-full font-bold text-sm hover:bg-white transition min-h-[40px] inline-flex items-center">
-          احجز العرض 🔥
-        </a>
-      </div>
-    </div>
-  </nav>
-
-  <!-- ================= 1) HERO SECTION ================= -->
-  <header id="hero" class="min-h-[100svh] flex items-center justify-center px-4 pt-28 pb-10 relative overflow-hidden">
-    <div class="absolute inset-0 grid-dots pointer-events-none"></div>
-
-    <div class="max-w-[1200px] w-full mx-auto relative z-10">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
-        
-        <!-- RIGHT COLUMN (RTL Start) -->
-        <div class="space-y-4 lg:space-y-6">
-          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full chip text-brand text-xs sm:text-sm font-semibold">
-            <span class="w-2 h-2 rounded-full bg-brand animate-pulse"></span>
-            <span>ابدأ 2026 بقوة — خصم محدود</span>
-          </div>
-
-          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.25] text-white" style="text-wrap: balance;">
-            <span class="block font-light text-2xl sm:text-3xl lg:text-4xl text-gray-300 mb-1">اتعلم تصميم ثمنيلات يوتيوب</span>
-            <span class="block font-bold text-white mb-1"><bdi>بتزوّد الـ CTR والوصول</bdi></span>
-            <span class="block font-light text-xl sm:text-2xl text-gray-400 mb-1">من الصفر للاحتراف</span>
-            <span class="block text-transparent bg-clip-text bg-gradient-to-l from-brand to-emerald-400 neon font-bold text-3xl sm:text-4xl lg:text-5xl mt-1">
-              (<bdi>Thumbnail Master</bdi>)
-            </span>
-          </h1>
-
-          <p class="text-base sm:text-lg text-gray-300 leading-relaxed max-w-xl font-light" style="text-wrap: pretty;">
-            هتتعلم Workflow عملي: دمج صور، إضاءة، ريتاتش، ودمج <bdi>AI</bdi> — علشان تعمل ثمنيل بتكسب كليك وتبيع شغلك بثقة.
-          </p>
-
-          <div class="glass rounded-3xl p-5 sm:p-6 border border-brand/30 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="flex items-baseline gap-2.5">
-                <span class="text-5xl sm:text-6xl font-bold text-white tracking-tight cfg-current-price" id="heroCountUp">0</span>
-                <span class="text-brand text-xl sm:text-2xl font-bold cfg-currency">جنيه</span>
-                <span class="text-gray-400 line-through text-lg font-normal mr-2"><span class="cfg-old-price">4000</span></span>
-              </div>
-
-              <div class="flex items-center gap-2">
-                <span class="bg-red-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-full whitespace-nowrap">خصم 50%</span>
-                <div class="bg-black/60 border border-white/10 rounded-xl px-3 py-1.5 text-center flex items-center gap-1.5" aria-label="العداد التنازلي">
-                  <span class="text-xs font-semibold text-brand tracking-widest" id="compactCd">06:12:19:55</span>
-                </div>
-              </div>
-            </div>
-
-            <a href="#" class="js-enroll-btn w-full bg-brand hover:bg-white text-black font-bold text-lg sm:text-xl py-4 px-6 rounded-2xl btn btn-pulse flex items-center justify-center gap-3">
-              <i class="fab fa-whatsapp text-2xl"></i>
-              <span>اشترك الآن</span>
-            </a>
-
-            <div class="text-start text-xs text-gray-400 font-light">
-              هتتحول للواتساب لتأكيد الحجز والدفع فوراً
-            </div>
-          </div>
-        </div>
-
-        <!-- LEFT COLUMN: Visual Showcase (Featuring newly added student works) -->
-        <div class="glass rounded-3xl p-5 sm:p-6 border border-white/10 space-y-4">
-          <div class="flex items-center justify-between text-xs sm:text-sm">
-            <span class="font-bold text-white flex items-center gap-2">
-              🔥 أحدث أعمال طلابنا المميزة
-            </span>
-            <span class="text-gray-400 font-light">اضغط للتكبير</span>
-          </div>
-
-          <div class="grid grid-cols-2 gap-3">
-            <div class="aspect-video rounded-2xl overflow-hidden border border-white/10 cursor-pointer">
-              <img src="https://i.postimg.cc/Kvtnhv0w/photo-5996771327844486976-y.jpg" width="400" height="225" loading="lazy" decoding="async" class="clickable-image w-full h-full object-cover hover:scale-105 transition-transform duration-300" alt="عمل طالب مميز" />
-            </div>
-            <div class="aspect-video rounded-2xl overflow-hidden border border-white/10 cursor-pointer">
-              <img src="https://i.postimg.cc/hP873ZG2/photo-5834702222988612072-w.jpg" width="400" height="225" loading="lazy" decoding="async" class="clickable-image w-full h-full object-cover hover:scale-105 transition-transform duration-300" alt="عمل طالب مميز" />
-            </div>
-            <div class="aspect-video rounded-2xl overflow-hidden border border-white/10 cursor-pointer">
-              <img src="https://i.postimg.cc/Jh0D015g/photo-5801066474372796514-y.jpg" width="400" height="225" loading="lazy" decoding="async" class="clickable-image w-full h-full object-cover hover:scale-105 transition-transform duration-300" alt="عمل طالب مميز" />
-            </div>
-            <div class="aspect-video rounded-2xl overflow-hidden border border-white/10 cursor-pointer">
-              <img src="https://i.postimg.cc/CMkZzrbS/photo-5834685094659034882-y.jpg" width="400" height="225" loading="lazy" decoding="async" class="clickable-image w-full h-full object-cover hover:scale-105 transition-transform duration-300" alt="عمل طالب مميز" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 gap-3 pt-2">
-            <div class="bg-black/50 border border-white/10 rounded-2xl p-4 text-start">
-              <div class="text-2xl font-bold text-brand">+500</div>
-              <div class="text-xs text-gray-400 mt-0.5 font-light">طالب مستفيد</div>
-            </div>
-            <div class="bg-black/50 border border-white/10 rounded-2xl p-4 text-start">
-              <div class="text-2xl font-bold text-white">+80 درس</div>
-              <div class="text-xs text-gray-400 mt-0.5 font-light">عملي متقدم</div>
-            </div>
-          </div>
-
-          <div class="pt-2 flex items-center justify-between text-xs text-gray-300 font-medium border-t border-white/10">
-            <span class="font-light text-gray-400">البرامج المستخدمة:</span>
-            <div class="flex items-center gap-3">
-              <span class="inline-flex items-center gap-1 font-light"><img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Adobe_Photoshop_CC_icon.svg" width="18" height="18" alt="PS" class="h-4 w-4"> Photoshop</span>
-              <span class="inline-flex items-center gap-1 font-light"><img src="https://upload.wikimedia.org/wikipedia/commons/f/fb/Adobe_Illustrator_CC_icon.svg" width="18" height="18" alt="AI" class="h-4 w-4"> Illustrator</span>
-              <span class="text-brand inline-flex items-center gap-1"><i class="fas fa-robot"></i> أدوات <bdi>AI</bdi></span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </header>
-
-  <!-- ================= 2) MARQUEE PORTFOLIO (Featuring All New & Added Student Works) ================= -->
-  <section id="work-marquee" class="py-12 border-y border-white/10 bg-[#080808] reveal">
-    <div class="max-w-[1200px] mx-auto px-4 mb-6">
-      <h2 class="text-xl sm:text-2xl font-bold text-white">أعمال طلابنا بعد التطبيق (نتائج حقيقية)</h2>
-      <div class="section-title-bar"></div>
-      <p class="text-sm text-gray-400 mt-2 font-light">اضغط على أي صورة لتكبيرها بالحجم الكامل ومعاينة الجودة</p>
-    </div>
-
-    <div class="marquee-wrap" dir="ltr">
-      <div class="marquee-track" id="marqueeTrack">
-        <!-- Newly Added Student Works -->
-        <div class="marquee-item glass rounded-2xl overflow-hidden cursor-pointer relative group">
-          <img src="https://i.postimg.cc/xCQwgdp7/d38f21f5-dfae-4511-bced-12b524c3e063.jpg" width="640" height="360" loading="lazy" decoding="async" class="clickable-image w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" alt="عمل طالب" />
-          <span class="absolute top-2.5 right-2.5 bg-brand text-black text-[11px] font-bold px-2.5 py-0.5 rounded-full">شغل طالب متميز</span>
-        </div>
-        <div class="marquee-item glass rounded-2xl overflow-hidden cursor-pointer relative group">
-          <img src="https://i.postimg.cc/jSp2xzC2/photo-5195138007286092239-w.jpg" width="640" height="360" loading="lazy" decoding="async" class="clickable-image w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" alt="عمل طالب" />
-          <span class="absolute top-2.5 right-2.5 bg-brand text-black text-[11px] font-bold px-2.5 py-0.5 rounded-full">شغل طالب متميز</span>
-        </div>
-        <div class="marquee-item glass rounded-2xl overflow-hidden cursor-pointer relative group">
-          <img src="https://i.postimg.cc/Y93CzZRF/photo-5933779078328552809-y.jpg" width="640" height="360" loading="lazy" decoding="async" class="clickable-image w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" alt="عمل طالب" />
-          <span class="absolute top-2.5 right-2.5 bg-brand text-black text-[11px] font-bold px-2.5 py-0.5 rounded-full">شغل طالب متميز</span>
-        </div>
-        <div class="marquee-item glass rounded-2xl overflow-hidden cursor-pointer relative group">
-          <img src="https://i.postimg.cc/v80mgRcM/sybsbsyb.jpg" width="640" height="360" loading="lazy" decoding="async" class="clickable-image w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" alt="عمل طالب" />
-          <span class="absolute top-2.5 right-2.5 bg-brand text-black text-[11px] font-bold px-2.5 py-0.5 rounded-full">شغل طالب متميز</span>
-        </div>
-        <div class="marquee-item glass rounded-2xl overflow-hidden cursor-pointer relative group">
-          <img src="https://i.postimg.cc/8cNwqJhD/bnfsjy.jpg" width="640" height="360" loading="lazy" decoding="async" class="clickable-image w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" alt="عمل طالب" />
-          <span class="absolute top-2.5 right-2.5 bg-brand text-black text-[11px] font-bold px-2.5 py-0.5 rounded-full">شغل طالب متميز</span>
-        </div>
-        <div class="marquee-item glass rounded-2xl overflow-hidden cursor-pointer relative group">
-          <img src="https://i.postimg.cc/mkk1zT4H/photo-5456456225735249285-y.jpg" width="640" height="360" loading="lazy" decoding="async" class="clickable-image w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" alt="عمل طالب" />
-          <span class="absolute top-2.5 right-2.5 bg-brand text-black text-[11px] font-bold px-2.5 py-0.5 rounded-full">شغل طالب متميز</span>
-        </div>
-        <!-- Previously Added Student Works -->
-        <div class="marquee-item glass rounded-2xl overflow-hidden cursor-pointer relative group">
-          <img src="https://i.postimg.cc/Kvtnhv0w/photo-5996771327844486976-y.jpg" width="640" height="360" loading="lazy" decoding="async" class="clickable-image w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" alt="عمل طالب" />
-          <span class="absolute top-2.5 right-2.5 bg-brand text-black text-[11px] font-bold px-2.5 py-0.5 rounded-full">شغل طالب متميز</span>
-        </div>
-        <div class="marquee-item glass rounded-2xl overflow-hidden cursor-pointer relative group">
-          <img src="https://i.postimg.cc/hP873ZG2/photo-5834702222988612072-w.jpg" width="640" height="360" loading="lazy" decoding="async" class="clickable-image w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" alt="عمل طالب" />
-          <span class="absolute top-2.5 right-2.5 bg-brand text-black text-[11px] font-bold px-2.5 py-0.5 rounded-full">شغل طالب متميز</span>
-        </div>
-        <!-- Original Course Applications & Student Works -->
-        <div class="marquee-item glass rounded-2xl overflow-hidden cursor-pointer relative group">
-          <img src="https://i.postimg.cc/wjQbDqDL/twbz.jpg" width="640" height="360" loading="lazy" decoding="async" class="clickable-image w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" alt="تطبيق 1" />
-          <span class="absolute top-2.5 right-2.5 chip text-brand text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-black/80">تطبيق بالكورس</span>
-        </div>
-        <div class="marquee-item glass rounded-2xl overflow-hidden cursor-pointer relative group">
-          <img src="https://i.postimg.cc/c4jzdkZp/thdy.jpg" width="640" height="360" loading="lazy" decoding="async" class="clickable-image w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" alt="طالب 1" />
-          <span class="absolute top-2.5 right-2.5 bg-white/90 text-black text-[11px] font-bold px-2.5 py-0.5 rounded-full">شغل طلابنا</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= 3) "هتطلع بإيه؟" ================= -->
-  <section id="outcomes" class="py-16 px-4 reveal">
-    <div class="max-w-[1200px] mx-auto">
-      <div class="mb-10">
-        <h2 class="text-2xl sm:text-3xl font-bold text-white">هتطلع بإيه من الكورس؟</h2>
-        <div class="section-title-bar"></div>
-        <p class="text-base text-gray-400 mt-2 font-light" style="text-wrap: pretty;">4 مهارات أساسية هتغير مستواك وسرعتك في الشغل</p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
-        <div class="glass p-6 sm:p-8 rounded-3xl flex flex-col justify-between">
-          <div class="aspect-video w-full rounded-2xl overflow-hidden border border-white/10 mb-5">
-            <img src="https://i.postimg.cc/wjQbDqDL/twbz.jpg" width="600" height="338" loading="lazy" decoding="async" class="w-full h-full object-cover" alt="تصميم أسرع واحترافي" />
-          </div>
-          <div class="space-y-2">
-            <span class="text-brand font-bold text-sm">01</span>
-            <h3 class="text-xl font-bold text-white">تصميم أسرع واحترافي</h3>
-            <p class="text-gray-300 text-base font-light leading-relaxed" style="text-wrap: pretty;">أساسيات الأكاديمية اللي "بتبيع" أي تصميم، مع Workflow يخلّيك تشتغل بسرعة وتسلّم شغل نظيف.</p>
-          </div>
-        </div>
-
-        <div class="glass p-6 sm:p-8 rounded-3xl flex flex-col justify-between">
-          <div class="aspect-video w-full rounded-2xl overflow-hidden border border-white/10 mb-5">
-            <img src="https://i.postimg.cc/k57tr8Qg/khals.jpg" width="600" height="338" loading="lazy" decoding="async" class="w-full h-full object-cover" alt="تغيير البوز والملابس" />
-          </div>
-          <div class="space-y-2">
-            <span class="text-brand font-bold text-sm">02</span>
-            <h3 class="text-xl font-bold text-white">التحكم في البوز وتغيير الملابس بالـ <bdi>AI</bdi></h3>
-            <p class="text-gray-300 text-base font-light leading-relaxed" style="text-wrap: pretty;">تغيّر وضعية الجسم من صورة ثابتة وتغيّر اللبس بضغطة عشان يخدم فكرة الفيديو بواقعية.</p>
-          </div>
-        </div>
-
-        <div class="glass p-6 sm:p-8 rounded-3xl flex flex-col justify-between">
-          <div class="aspect-video w-full rounded-2xl overflow-hidden border border-white/10 mb-5">
-            <img src="https://i.postimg.cc/52W6Dw3n/Untitled.jpg" width="600" height="338" loading="lazy" decoding="async" class="w-full h-full object-cover" alt="ثمنيل بالذكاء الاصطناعي" />
-          </div>
-          <div class="space-y-2">
-            <span class="text-brand font-bold text-sm">03</span>
-            <h3 class="text-xl font-bold text-white">ثمنيل كامل بالـ <bdi>AI</bdi> يخدم الفيديو</h3>
-            <p class="text-gray-300 text-base font-light leading-relaxed" style="text-wrap: pretty;">من الفكرة للنتيجة: توليد + اختيار + حل تشوهات + دمج في فوتوشوب عشان الثمنيل يبقى مقنع.</p>
-          </div>
-        </div>
-
-        <div class="glass p-6 sm:p-8 rounded-3xl flex flex-col justify-between">
-          <div class="aspect-video w-full rounded-2xl overflow-hidden border border-white/10 mb-5">
-            <img src="https://i.postimg.cc/q7Zn8qKf/khals.jpg" width="600" height="338" loading="lazy" decoding="async" class="w-full h-full object-cover" alt="شغل جاهز للبيع" />
-          </div>
-          <div class="space-y-2">
-            <span class="text-brand font-bold text-sm">04</span>
-            <h3 class="text-xl font-bold text-white">شغل تقدر تبيعه وتعرضه</h3>
-            <p class="text-gray-300 text-base font-light leading-relaxed" style="text-wrap: pretty;">تطبيقات عملية على قنوات كبيرة (أبو فلة / الدحيح / ريلز / مدرسين) تجهزك لأول عميل.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= 4) COURSE CONTENT ================= -->
-  <section id="course-content" class="py-16 px-4 reveal">
-    <div class="max-w-[1200px] mx-auto">
-      <div class="mb-12">
-        <h2 class="text-2xl sm:text-3xl font-bold text-white">محتوى الكورس</h2>
-        <div class="section-title-bar"></div>
-        <p class="text-base text-gray-400 mt-2 font-light" style="text-wrap: pretty;">خريطة واضحة ومفتوحة قدامك من التأسيس لحد احتراف الـ <bdi>AI</bdi></p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
-        <div class="glass p-6 sm:p-8 rounded-3xl flex flex-col justify-between">
-          <div class="aspect-video w-full rounded-2xl overflow-hidden border border-white/10 mb-5">
-            <img src="https://i.postimg.cc/HWfN308k/image.jpg" width="600" height="338" loading="lazy" decoding="async" class="w-full h-full object-cover" alt="المستوى الأول" />
-          </div>
-          <div class="space-y-3">
-            <span class="chip text-brand px-3 py-1 rounded-lg text-xs font-bold inline-block">L1</span>
-            <h3 class="text-xl font-bold text-white">المستوى الأول: الأساسيات والتأسيس</h3>
-            <ul class="space-y-2 text-gray-300 text-base font-light">
-              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-brand mt-1.5 text-sm"></i><span>تعريف الصور المصغرة وعناصر التصميم الأكاديمية.</span></li>
-              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-brand mt-1.5 text-sm"></i><span>فوتوشوب من الصفر + الماسك والقص الاحترافي.</span></li>
-              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-brand mt-1.5 text-sm"></i><span>تطبيقات ثمنيل عملية + إزاي تجيب أول عميل.</span></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="glass p-6 sm:p-8 rounded-3xl flex flex-col justify-between">
-          <div class="aspect-video w-full rounded-2xl overflow-hidden border border-white/10 mb-5">
-            <img src="https://i.postimg.cc/wBL8cW0H/image.jpg" width="600" height="338" loading="lazy" decoding="async" class="w-full h-full object-cover" alt="المستوى الثاني" />
-          </div>
-          <div class="space-y-3">
-            <span class="chip text-brand px-3 py-1 rounded-lg text-xs font-bold inline-block">L2</span>
-            <h3 class="text-xl font-bold text-white">المستوى الثاني: تقنيات متقدمة وريلز</h3>
-            <ul class="space-y-2 text-gray-300 text-base font-light">
-              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-brand mt-1.5 text-sm"></i><span>تصميم ثمنيل للريلز: ألوان + خط + صورة.</span></li>
-              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-brand mt-1.5 text-sm"></i><span>Blend Modes عملي + Camera Raw ألوان أقوى.</span></li>
-              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-brand mt-1.5 text-sm"></i><span>ريتاتش محترفين + حل مشاكل القص بـ <bdi>AI</bdi>.</span></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="glass p-6 sm:p-8 rounded-3xl flex flex-col justify-between">
-          <div class="aspect-video w-full rounded-2xl overflow-hidden border border-white/10 mb-5">
-            <img src="https://i.postimg.cc/FRTPj35N/image.jpg" width="600" height="338" loading="lazy" decoding="async" class="w-full h-full object-cover" alt="المستوى الثالث" />
-          </div>
-          <div class="space-y-3">
-            <span class="chip text-brand px-3 py-1 rounded-lg text-xs font-bold inline-block">L3</span>
-            <h3 class="text-xl font-bold text-white">المستوى الثالث: الاحتراف والسينمائية</h3>
-            <ul class="space-y-2 text-gray-300 text-base font-light">
-              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-brand mt-1.5 text-sm"></i><span>تعديل وضعية الجسم + تغيير اللبس بضغطة.</span></li>
-              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-brand mt-1.5 text-sm"></i><span>ثمنيلات مدرسين + ثمنيل سينمائي.</span></li>
-              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-brand mt-1.5 text-sm"></i><span>تطبيقات متقدمة خطوة بخطوة.</span></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="glass p-6 sm:p-8 rounded-3xl flex flex-col justify-between">
-          <div class="aspect-video w-full rounded-2xl overflow-hidden border border-white/10 mb-5">
-            <img src="https://i.postimg.cc/kMZsqn71/image.jpg" width="600" height="338" loading="lazy" decoding="async" class="w-full h-full object-cover" alt="المستوى الرابع" />
-          </div>
-          <div class="space-y-3">
-            <span class="chip text-brand px-3 py-1 rounded-lg text-xs font-bold inline-block">L4</span>
-            <h3 class="text-xl font-bold text-white">المستوى الرابع: ورش العمل والعملاء</h3>
-            <ul class="space-y-2 text-gray-300 text-base font-light">
-              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-brand mt-1.5 text-sm"></i><span>ترجمة "بريف" العميل لتصميم بيكسب كليك.</span></li>
-              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-brand mt-1.5 text-sm"></i><span>تحليل ثمنيلات القنوات الكبيرة (MrBeast).</span></li>
-              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-brand mt-1.5 text-sm"></i><span>تنظيم الـ Workflow لتسليم شغل يتقبل من أول مرة.</span></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="ai-card p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-6 items-center">
-          <div class="space-y-3">
-            <div class="flex items-center gap-2">
-              <span class="bg-brand text-black text-xs font-bold px-3 py-1 rounded-full">جديد وحصري 🔥</span>
-              <span class="text-brand text-xs font-bold">Level 5</span>
-            </div>
-            <h3 class="text-2xl font-bold text-white">احتراف الذكاء الاصطناعي للمصممين</h3>
-            <ul class="space-y-2 text-white text-base font-light">
-              <li class="flex items-start gap-2.5"><i class="fas fa-check-circle text-brand mt-1.5"></i><span>أهم أدوات الـ <bdi>AI</bdi> المجانية والمدفوعة للمصممين.</span></li>
-              <li class="flex items-start gap-2.5"><i class="fas fa-check-circle text-brand mt-1.5"></i><span>Prompts احترافية: إضاءة + كاميرا + ستايل.</span></li>
-              <li class="flex items-start gap-2.5"><i class="fas fa-check-circle text-brand mt-1.5"></i><span>حل تشوهات <bdi>AI</bdi> + دمج الـ <bdi>AI</bdi> داخل فوتوشوب.</span></li>
-            </ul>
-          </div>
-          <div class="aspect-video rounded-2xl overflow-hidden border border-brand/30 max-h-[220px]">
-            <img src="https://i.postimg.cc/P5zBvdbH/image.jpg" width="600" height="338" loading="lazy" decoding="async" class="w-full h-full object-cover" alt="المستوى الخامس AI" />
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= 5) COMPACT TESTIMONIALS ================= -->
-  <section id="testimonials" class="py-16 px-4 bg-[#080808] border-y border-white/5 reveal">
-    <div class="max-w-[1200px] mx-auto">
-      <div class="mb-10">
-        <h2 class="text-2xl sm:text-3xl font-bold text-white">آراء طلابنا بعد التطبيق</h2>
-        <div class="section-title-bar"></div>
-        <p class="text-base text-gray-400 mt-2 font-light" style="text-wrap: pretty;">تجارب حقيقية لناس بدأت وطلعت شغل من الكورس</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
-        <article class="glass p-5 rounded-3xl flex flex-col justify-between">
-          <div>
-            <div class="flex text-brand mb-2.5 text-xs gap-1">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p class="text-gray-200 leading-relaxed text-[15px] font-light" style="text-wrap: pretty;">"كنت دايمًا خايف أبدأ في التصميم، بس الكورس ده كسر كل الحواجز. اتعلمت الأساسيات والترتيب الصح وبقيت أطلع شغل شكله احترافي، وبعد شهرين بدأت يجيني شغل فعلي."</p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-white/10 flex items-center gap-3">
-            <img src="https://ui-avatars.com/api/?name=A+M&background=39ff14&color=000&bold=true" width="38" height="38" loading="lazy" decoding="async" class="js-student-avatar-0 w-[38px] h-[38px] rounded-full object-cover border border-brand/40" alt="صورة الطالب" />
-            <div>
-              <h4 class="js-student-name-0 font-bold text-white text-sm">أحمد محمد</h4>
-              <p class="js-student-role-0 text-[11px] text-gray-400 font-light">مصمم جرافيك — خريج الكورس</p>
-            </div>
-          </div>
-        </article>
-
-        <article class="glass p-5 rounded-3xl flex flex-col justify-between">
-          <div>
-            <div class="flex text-brand mb-2.5 text-xs gap-1">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p class="text-gray-200 leading-relaxed text-[15px] font-light" style="text-wrap: pretty;">"كنت بتفرج على ثمنيلات ناس كبيرة زي MrBeast ومش فاهم السر، الكورس ده وضحلي ليه ثمنيل تكسب وليه غيرها تقع، وبقيت أبص للتصميم بعين مختلفة."</p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-white/10 flex items-center gap-3">
-            <img src="https://ui-avatars.com/api/?name=K+T&background=39ff14&color=000&bold=true" width="38" height="38" loading="lazy" decoding="async" class="js-student-avatar-1 w-[38px] h-[38px] rounded-full object-cover border border-brand/40" alt="صورة الطالب" />
-            <div>
-              <h4 class="js-student-name-1 font-bold text-white text-sm">كريم طارق</h4>
-              <p class="js-student-role-1 text-[11px] text-gray-400 font-light">مصمم ثمنيلات يوتيوب</p>
-            </div>
-          </div>
-        </article>
-
-        <article class="glass p-5 rounded-3xl flex flex-col justify-between">
-          <div>
-            <div class="flex text-brand mb-2.5 text-xs gap-1">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p class="text-gray-200 leading-relaxed text-[15px] font-light" style="text-wrap: pretty;">"بعد الكورس اشتغلت مع أكتر صانع محتوى بحبه. اللي اتعلمته هنا خلاني أقدم شغل يتقبل من أول مرة، وده فرق معايا جدًا."</p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-white/10 flex items-center gap-3">
-            <img src="https://ui-avatars.com/api/?name=O+H&background=39ff14&color=000&bold=true" width="38" height="38" loading="lazy" decoding="async" class="js-student-avatar-2 w-[38px] h-[38px] rounded-full object-cover border border-brand/40" alt="صورة الطالب" />
-            <div>
-              <h4 class="js-student-name-2 font-bold text-white text-sm">عمر حسن</h4>
-              <p class="js-student-role-2 text-[11px] text-gray-400 font-light">صانع محتوى ومصمم</p>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= 6) PRICING + FAQ + ABOUT ================= -->
-  <section id="pricing" class="py-16 px-4 relative overflow-hidden">
-    <div class="max-w-[1200px] mx-auto space-y-16">
-      
-      <div class="glass max-w-2xl mx-auto w-full rounded-[2.5rem] p-7 sm:p-10 relative z-10 border-brand/35 reveal">
-        <div class="inline-flex items-center gap-2 bg-red-600 text-white font-bold text-sm px-5 py-1.5 rounded-full shadow-xl">
-          <i class="fas fa-fire"></i>
-          <span>عرض لفترة محدودة</span>
-        </div>
-
-        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-6 mb-2">الباقة الشاملة (<bdi>Thumbnail Master</bdi>)</h2>
-        <p class="text-gray-400 text-base mb-5 font-light" style="text-wrap: pretty;">كل المستويات + قسم الـ <bdi>AI</bdi> الجديد + جروب المتابعة</p>
-
-        <div class="flex items-end gap-3 mb-6">
-          <div class="text-gray-500 line-through text-2xl font-bold mb-3 cfg-old-price">4000</div>
-          <div class="text-6xl sm:text-7xl leading-none font-bold text-white tracking-tighter cfg-current-price">2000</div>
-          <div class="text-brand text-2xl font-bold mb-3 cfg-currency">جنيه</div>
-        </div>
-
-        <div class="bg-white/5 border border-white/10 rounded-3xl p-6 mb-6">
-          <ul class="space-y-3.5 text-white text-base font-light">
-            <li class="flex items-center gap-3"><i class="fas fa-check-circle text-brand text-xl"></i><span><b>اشتراك مدى الحياة:</b> وصول كامل للدروس مع التحديثات الجديدة.</span></li>
-            <li class="flex items-center gap-3"><i class="fas fa-check-circle text-brand text-xl"></i><span><b>ملحقات كاملة:</b> ملفات العمل / خطوط / أدوات.</span></li>
-            <li class="flex items-center gap-3"><i class="fas fa-check-circle text-brand text-xl"></i><span><b>دعم مباشر:</b> اسألني في أي وقت لو وقفت في أي نقطة.</span></li>
-            <li class="flex items-center gap-3"><i class="fas fa-check-circle text-brand text-xl"></i><span><b>جروب دعم للطلاب:</b> تحديات + نقد بنّاء + تطوير مستمر لشغلك.</span></li>
-          </ul>
-        </div>
-
-        <a href="#" class="js-enroll-btn w-full bg-brand hover:bg-white text-black font-bold text-xl sm:text-2xl py-5 rounded-2xl btn btn-pulse flex justify-center items-center gap-3">
-          <i class="fab fa-whatsapp text-3xl"></i>
-          <span>اشترك الآن</span>
-        </a>
-
-        <p id="guaranteeBox" class="mt-4 text-gray-300 text-sm bg-white/5 border border-white/10 rounded-2xl p-3.5 leading-relaxed font-light" style="text-wrap: pretty;"></p>
-      </div>
-
-      <!-- FAQ Section -->
-      <div id="faq" class="max-w-3xl mx-auto reveal">
-        <div class="mb-8">
-          <h2 class="text-2xl sm:text-3xl font-bold text-white">أسئلة متكررة قبل الاشتراك</h2>
-          <div class="section-title-bar"></div>
-          <p class="text-sm text-gray-400 mt-2 font-light" style="text-wrap: pretty;">كل اللي ممكن يدور في بالك بإجابة واضحة ومباشرة</p>
-        </div>
-
-        <div class="space-y-3">
-          <div class="glass rounded-2xl overflow-hidden">
-            <button type="button" class="faq-btn w-full p-5 flex justify-between items-center font-bold text-white text-base hover:bg-white/5 transition">
-              <span>1. هل الكورس مناسب للمبتدئين لو عمري ما فتحت فوتوشوب؟</span>
-              <i class="fas fa-plus text-brand transition-transform"></i>
-            </button>
-            <div class="faq-answer bg-black/40">
-              <p class="p-5 pt-0 text-gray-300 text-base leading-relaxed font-light" style="text-wrap: pretty;">أيوة طبعاً! المستوى الأول بيبدأ معاك من الصفر خالص في الفوتوشوب وأساسيات التصميم والقص والماسك، وبنتدرج خطوة بخطوة لحد ما توصل لمستوى المحترفين وتعمل ثمنيل سينمائي وتدمج الـ <bdi>AI</bdi>.</p>
-            </div>
-          </div>
-
-          <div class="glass rounded-2xl overflow-hidden">
-            <button type="button" class="faq-btn w-full p-5 flex justify-between items-center font-bold text-white text-base hover:bg-white/5 transition">
-              <span>2. هل محتاج برامج معينة أو جهاز بمواصفات عالية؟</span>
-              <i class="fas fa-plus text-brand transition-transform"></i>
-            </button>
-            <div class="faq-answer bg-black/40">
-              <p class="p-5 pt-0 text-gray-300 text-base leading-relaxed font-light" style="text-wrap: pretty;">بنشتغل بشكل أساسي على <bdi>Adobe Photoshop</bdi> وبنستخدم <bdi>Illustrator</bdi> وأدوات الذكاء الاصطناعي. لو جهازك بيشغل فوتوشوب بشكل طبيعي فهو كافي جداً، لأن أغلب مواقع الـ <bdi>AI</bdi> اللي بنشرحها بتشتغل على المتصفح ومش بتتقل الجهاز.</p>
-            </div>
-          </div>
-
-          <div class="glass rounded-2xl overflow-hidden">
-            <button type="button" class="faq-btn w-full p-5 flex justify-between items-center font-bold text-white text-base hover:bg-white/5 transition">
-              <span>3. إزاي بيتم الدفع واستلام الكورس؟</span>
-              <i class="fas fa-plus text-brand transition-transform"></i>
-            </button>
-            <div class="faq-answer bg-black/40">
-              <p class="p-5 pt-0 text-gray-300 text-base leading-relaxed font-light" style="text-wrap: pretty;">بمجرد ما تضغط على زرار "اشترك الآن" هتتحول لمحادثتي على واتساب مباشرة، بنأكد معاك طريقة الدفع المناسبة ليك، وبيتم إضافتك فوراً لقنوات الكورس وجروب المتابعة على تليجرام.</p>
-            </div>
-          </div>
-
-          <div class="glass rounded-2xl overflow-hidden">
-            <button type="button" class="faq-btn w-full p-5 flex justify-between items-center font-bold text-white text-base hover:bg-white/5 transition">
-              <span>4. نظام المتابعة والدعم جوه الكورس بيكون إزاي؟</span>
-              <i class="fas fa-plus text-brand transition-transform"></i>
-            </button>
-            <div class="faq-answer bg-black/40">
-              <p class="p-5 pt-0 text-gray-300 text-base leading-relaxed font-light" style="text-wrap: pretty;">الكورس مرفوع بالكامل بجودة عالية على تليجرام عشان تتابعه في أي وقت مدى الحياة، وليك جروب دعم خاص بتنزل فيه تطبيقاتك وبرد عليك بنفسي بنقد بنّاء وتعديلات تطور مستواك بسرعة.</p>
-            </div>
-          </div>
-
-          <div class="glass rounded-2xl overflow-hidden">
-            <button type="button" class="faq-btn w-full p-5 flex justify-between items-center font-bold text-white text-base hover:bg-white/5 transition">
-              <span>5. لو حسيت إن في نقطة صعبة أو مش فاهمها، إيه الحل؟</span>
-              <i class="fas fa-plus text-brand transition-transform"></i>
-            </button>
-            <div class="faq-answer bg-black/40">
-              <p class="p-5 pt-0 text-gray-300 text-base leading-relaxed font-light" style="text-wrap: pretty;">أنت مش لوحدك في الكورس؛ تقدر تسألني بشكل مباشر في أي وقت على جروب الدعم، وبكون معاك خطوة بخطوة لحد ما تطبق بإيدك وتطلع نفس النتيجة الاحترافية المعروضة في الصفحة.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- About Instructor -->
-      <div id="about" class="glass rounded-3xl p-6 sm:p-8 max-w-3xl mx-auto reveal">
-        <div class="flex flex-col sm:flex-row items-center gap-6">
-          <img src="https://i.postimg.cc/zXmLwcfx/image.jpg" width="112" height="112" loading="lazy" decoding="async" class="w-28 h-28 rounded-full object-cover border-2 border-brand flex-shrink-0 shadow-[0_0_25px_rgba(57,255,20,0.2)]" alt="إبراهيم بخيت" />
-          <div class="space-y-2">
-            <h3 class="text-2xl font-bold text-white mb-2">عن <span class="text-brand">إبراهيم بخيت</span></h3>
-            <p class="text-base text-gray-200 leading-relaxed font-light" style="text-wrap: pretty;">
-              مصمم جرافيك بخبرة +6 سنين في الثمنيلات. الهدف: تاخد خلاصة الشغل الحقيقي في كورس واحد… وتطلع ثمنيل نظيف، قوي، وبيبيع.
-            </p>
-            <div class="flex gap-5 text-2xl pt-2">
-              <a href="https://www.instagram.com/ibrahem_bakheet/" target="_blank" rel="noopener" aria-label="Instagram" class="text-gray-400 hover:text-brand transition-colors"><i class="fab fa-instagram"></i></a>
-              <a href="https://www.facebook.com/hema.pro.161/" target="_blank" rel="noopener" aria-label="Facebook" class="text-gray-400 hover:text-brand transition-colors"><i class="fab fa-facebook"></i></a>
-              <a href="https://www.linkedin.com/in/ibrahem-bakheet-%E2%9C%AA-889920217/" target="_blank" rel="noopener" aria-label="LinkedIn" class="text-gray-400 hover:text-brand transition-colors"><i class="fab fa-linkedin"></i></a>
-              <a href="https://www.youtube.com/@Ibrahem_Bakheet" target="_blank" rel="noopener" aria-label="YouTube" class="text-gray-400 hover:text-brand transition-colors"><i class="fab fa-youtube"></i></a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ================= FOOTER ================= -->
-  <footer class="py-8 text-start px-6 border-t border-white/10 text-gray-500 bg-[#050505]">
-    <div class="max-w-[1200px] mx-auto">
-      <p class="text-sm font-light">جميع الحقوق محفوظة © 2026 - إبراهيم بخيت</p>
-    </div>
-  </footer>
-
-  <!-- ================= FLOATING WHATSAPP ================= -->
-  <a href="#" id="floatingInquiryBtn" target="_blank" rel="noopener" aria-label="استفسر عبر واتساب" class="fixed bottom-20 md:bottom-6 left-4 z-40 glass px-4 py-2.5 rounded-full flex items-center gap-2 text-white hover:border-brand transition shadow-lg">
-    <i class="fab fa-whatsapp text-brand text-xl"></i>
-    <span class="text-xs font-bold">عندك سؤال؟ اسألني</span>
-  </a>
-
-  <!-- ================= MOBILE STICKY CTA BAR ================= -->
-  <div id="stickyMobileBar" class="fixed bottom-0 inset-x-0 p-3 bg-black/90 backdrop-blur-lg border-t border-white/15 z-50 md:hidden translate-y-full opacity-0 pointer-events-none transition-all duration-300">
-    <a href="#" class="js-enroll-btn w-full bg-brand text-black font-bold text-base py-3.5 rounded-xl flex items-center justify-center gap-2 shadow-lg btn-pulse">
-      <i class="fab fa-whatsapp text-xl"></i>
-      <span>اشترك الآن — <span class="cfg-current-price">2000</span> <span class="cfg-currency">جنيه</span></span>
-    </a>
+<body>
+<div class="top"><div>إبراهيم بخيت</div><nav aria-label="أقسام الصفحة"><a href="#kids">شغل الطلاب</a><a href="#learn">هتتعلم إيه</a><a href="#watch">حلقة مجانية</a><a class="btn" href="#pay">اشترك</a></nav></div>
+<main>
+<header class="hero">
+  <div class="say">
+    <h1>اتعلم تعمل ثمنيلات زي القنوات <span class="ext">الكبيرة</span></h1>
+    <p>كورس عملي من الصفر: 80 درس، بتطبّق فيهم خطوة بخطوة لحد ما تسلّم شغل لعميل.</p>
+    <a class="btn" href="#pay">اشترك بـ <span data-egp>1,000</span> جنيه</a>
+    <small data-offer>بدل <s>5,000</s> جنيه، <b data-seats>لأول 10 أشخاص بس</b></small>
   </div>
+  <div class="stage" id="stage"><img src="img/k4-1600.webp" srcset="img/k4-900.webp 900w,img/k4-1600.webp 1600w" sizes="(max-width:860px) 100vw,66vw" width="1600" height="900" fetchpriority="high" alt="ثمنيل بستايل MrBeast: راجل مربوط بسلاسل في صخرة تحت البحر"></div>
+  <div class="scrub"><input class="bar" id="bar" type="range" min="0" max="699" value="699" aria-label="اسحب لتشوف مراحل بناء الثمنيل"><div class="read"><div><b id="name">النتيجة النهائية</b><span>دوس على أي طبقة شيلها أو رجّعها</span></div><div class="lyr" id="lyr" role="group" aria-label="طبقات التصميم"><button data-l="0" aria-pressed="true"><i><img src="img/k0-900.webp" alt=""></i><span>الخلفية</span></button><button data-l="1" aria-pressed="true"><i><img src="img/h-man-i.webp" alt=""></i><span>الشخص</span></button><button data-l="2" aria-pressed="true"><i><img src="img/h-rock-i.webp" alt=""></i><span>الصخرة</span></button><button data-l="3" aria-pressed="true"><i><img src="img/h-chain-i.webp" alt=""></i><span>السلاسل</span></button><button data-l="4" aria-pressed="true"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></i><span>الإضاءة</span></button></div></div></div>
+</header>
 
-  <!-- ================= LIGHTBOX IMAGE MODAL ================= -->
-  <div id="imageModal" class="image-modal" role="dialog" aria-modal="true" aria-label="معاينة الصورة">
-    <button type="button" class="close-button absolute top-5 right-5 w-12 h-12 rounded-full bg-white/15 hover:bg-red-600 text-white flex items-center justify-center transition" id="closeImageModal" aria-label="إغلاق">
-      <i class="fas fa-times text-lg"></i>
-    </button>
-    <img id="modalImage" src="" alt="صورة مكبرة" />
+<section class="chan" aria-label="قنوات هتتدرّب على ستايلها"><p>هتتدرّب على ستايل قنوات إنت بتتفرج عليها</p><div class="belt" tabindex="0"><ul><li><img src="img/c-mrbeast.webp" width="48" height="48" alt=""><b>MrBeast</b></li><li><img src="img/c-aboflah.webp" width="48" height="48" alt=""><b>أبو فلة</b></li><li><img src="img/c-toobz.webp" width="48" height="48" alt=""><b>توبز</b></li><li><img src="img/c-daheeh.webp" width="48" height="48" alt=""><b>الدحيح</b></li><li><img src="img/c-iqtisad.webp" width="48" height="48" alt=""><b>اقتصاد الكوكب</b></li><li><img src="img/c-salah.webp" width="48" height="48" alt=""><b>محمد صلاح</b></li><li><img src="img/c-droos.webp" width="48" height="48" alt=""><b>دروس أونلاين</b></li><li><img src="img/c-pharma.svg" width="48" height="48" alt=""><b>فارماستان</b></li><li aria-hidden="true"><img src="img/c-mrbeast.webp" width="48" height="48" alt=""><b>MrBeast</b></li><li aria-hidden="true"><img src="img/c-aboflah.webp" width="48" height="48" alt=""><b>أبو فلة</b></li><li aria-hidden="true"><img src="img/c-toobz.webp" width="48" height="48" alt=""><b>توبز</b></li><li aria-hidden="true"><img src="img/c-daheeh.webp" width="48" height="48" alt=""><b>الدحيح</b></li><li aria-hidden="true"><img src="img/c-iqtisad.webp" width="48" height="48" alt=""><b>اقتصاد الكوكب</b></li><li aria-hidden="true"><img src="img/c-salah.webp" width="48" height="48" alt=""><b>محمد صلاح</b></li><li aria-hidden="true"><img src="img/c-droos.webp" width="48" height="48" alt=""><b>دروس أونلاين</b></li><li aria-hidden="true"><img src="img/c-pharma.svg" width="48" height="48" alt=""><b>فارماستان</b></li><li aria-hidden="true"><img src="img/c-mrbeast.webp" width="48" height="48" alt=""><b>MrBeast</b></li><li aria-hidden="true"><img src="img/c-aboflah.webp" width="48" height="48" alt=""><b>أبو فلة</b></li><li aria-hidden="true"><img src="img/c-toobz.webp" width="48" height="48" alt=""><b>توبز</b></li><li aria-hidden="true"><img src="img/c-daheeh.webp" width="48" height="48" alt=""><b>الدحيح</b></li><li aria-hidden="true"><img src="img/c-iqtisad.webp" width="48" height="48" alt=""><b>اقتصاد الكوكب</b></li><li aria-hidden="true"><img src="img/c-salah.webp" width="48" height="48" alt=""><b>محمد صلاح</b></li><li aria-hidden="true"><img src="img/c-droos.webp" width="48" height="48" alt=""><b>دروس أونلاين</b></li><li aria-hidden="true"><img src="img/c-pharma.svg" width="48" height="48" alt=""><b>فارماستان</b></li><li aria-hidden="true"><img src="img/c-mrbeast.webp" width="48" height="48" alt=""><b>MrBeast</b></li><li aria-hidden="true"><img src="img/c-aboflah.webp" width="48" height="48" alt=""><b>أبو فلة</b></li><li aria-hidden="true"><img src="img/c-toobz.webp" width="48" height="48" alt=""><b>توبز</b></li><li aria-hidden="true"><img src="img/c-daheeh.webp" width="48" height="48" alt=""><b>الدحيح</b></li><li aria-hidden="true"><img src="img/c-iqtisad.webp" width="48" height="48" alt=""><b>اقتصاد الكوكب</b></li><li aria-hidden="true"><img src="img/c-salah.webp" width="48" height="48" alt=""><b>محمد صلاح</b></li><li aria-hidden="true"><img src="img/c-droos.webp" width="48" height="48" alt=""><b>دروس أونلاين</b></li><li aria-hidden="true"><img src="img/c-pharma.svg" width="48" height="48" alt=""><b>فارماستان</b></li></ul></div></section>
+
+<section class="sec" id="works">
+  <h2>تصميمات هتعملها بإيدك في <span class="ext">الكورس</span></h2>
+  <p class="sub">دوس على أي تصميم يكبر.</p>
+  <ul class="feed"><li><button class="zoom" aria-label="كبّر: ثمنيل بستايل توبز: راجل في السينما وقدامه هوت دوج"><img src="img/w-toobz-800.webp" srcset="img/w-toobz-800.webp 800w,img/w-toobz-1600.webp 1600w" sizes="(max-width:860px) 100vw,45vw" data-big="img/w-toobz-1600.webp" width="1600" height="900" loading="lazy" alt="ثمنيل بستايل توبز: راجل في السينما وقدامه هوت دوج"></button></li><li><button class="zoom" aria-label="كبّر: ثمنيل أصغر أدوات طبخ في العالم"><img src="img/w-kitchen-800.webp" srcset="img/w-kitchen-800.webp 800w,img/w-kitchen-1600.webp 1600w" sizes="(max-width:860px) 100vw,45vw" data-big="img/w-kitchen-1600.webp" width="1600" height="900" loading="lazy" alt="ثمنيل أصغر أدوات طبخ في العالم"></button></li><li><button class="zoom" aria-label="كبّر: ثمنيل بستايل أبو فلة: دمية مرعبة ورا راجل خايف"><img src="img/w-labubu-800.webp" srcset="img/w-labubu-800.webp 800w,img/w-labubu-1600.webp 1600w" sizes="(max-width:860px) 100vw,45vw" data-big="img/w-labubu-1600.webp" width="1600" height="900" loading="lazy" alt="ثمنيل بستايل أبو فلة: دمية مرعبة ورا راجل خايف"></button></li><li><button class="zoom" aria-label="كبّر: ثمنيل راجل مربوط بسلاسل في صخرة تحت البحر"><img src="img/w-sea-800.webp" srcset="img/w-sea-800.webp 800w,img/w-sea-1600.webp 1600w" sizes="(max-width:860px) 100vw,45vw" data-big="img/w-sea-1600.webp" width="1600" height="900" loading="lazy" alt="ثمنيل راجل مربوط بسلاسل في صخرة تحت البحر"></button></li><li><button class="zoom" aria-label="كبّر: ثمنيل احجز من البيت"><img src="img/w-phone-800.webp" srcset="img/w-phone-800.webp 800w,img/w-phone-1600.webp 1600w" sizes="(max-width:860px) 100vw,45vw" data-big="img/w-phone-1600.webp" width="1600" height="900" loading="lazy" alt="ثمنيل احجز من البيت"></button></li><li><button class="zoom" aria-label="كبّر: ثمنيل تعليم مونتاج بريمير"><img src="img/w-pr-800.webp" srcset="img/w-pr-800.webp 800w,img/w-pr-1600.webp 1600w" sizes="(max-width:860px) 100vw,45vw" data-big="img/w-pr-1600.webp" width="1600" height="900" loading="lazy" alt="ثمنيل تعليم مونتاج بريمير"></button></li><li><button class="zoom" aria-label="كبّر: ثمنيل مراجعة الإنقاذ"><img src="img/w-fire-800.webp" srcset="img/w-fire-800.webp 800w,img/w-fire-1600.webp 1600w" sizes="(max-width:860px) 100vw,45vw" data-big="img/w-fire-1600.webp" width="1600" height="900" loading="lazy" alt="ثمنيل مراجعة الإنقاذ"></button></li><li><button class="zoom" aria-label="كبّر: ثمنيل عنكبوت أحمر على إيد راجل مصدوم"><img src="img/w-spider-800.webp" srcset="img/w-spider-800.webp 800w,img/w-spider-1600.webp 1600w" sizes="(max-width:860px) 100vw,45vw" data-big="img/w-spider-1600.webp" width="1600" height="900" loading="lazy" alt="ثمنيل عنكبوت أحمر على إيد راجل مصدوم"></button></li></ul>
+</section>
+
+<section class="sec ba" id="before">
+  <div>
+    <h2>اسحب وشوف <span class="ext">الفرق</span></h2>
+    <p class="sub">نفس الصور الخام، قبل التصميم وبعده.</p>
+    <div class="pick" id="pick" role="group" aria-label="اختار تصميم"><button data-n="fire" data-alt="ثمنيل مراجعة الإنقاذ بعد التصميم" aria-pressed="true">مراجعة الإنقاذ</button><button data-n="pr" data-alt="ثمنيل تعليم مونتاج بريمير بعد التصميم" aria-pressed="false">مونتاج بريمير</button></div>
   </div>
+  <div class="cmp" id="cmp"><img src="img/w-fire-1600.webp" srcset="img/w-fire-800.webp 800w,img/w-fire-1600.webp 1600w" sizes="(max-width:860px) 100vw,62vw" width="1600" height="900" loading="lazy" alt="ثمنيل مراجعة الإنقاذ بعد التصميم"><img class="raw" src="img/raw-fire-1600.webp" srcset="img/raw-fire-800.webp 800w,img/raw-fire-1600.webp 1600w" sizes="(max-width:860px) 100vw,62vw" width="1600" height="900" loading="lazy" alt=""><i></i><b class="l">قبل</b><b class="r">بعد</b><input id="cr" type="range" min="0" max="100" step="0.5" value="50" aria-label="اسحب بين قبل وبعد"></div>
+</section>
 
-  <!-- ================= SCRIPTS ================= -->
-  <script>
-    (function initPage() {
-      const enrollUrl = `https://api.whatsapp.com/send?phone=${CONFIG.whatsappNumber}&text=${encodeURIComponent(CONFIG.enrollMessage)}`;
-      const inquiryUrl = `https://api.whatsapp.com/send?phone=${CONFIG.whatsappNumber}&text=${encodeURIComponent(CONFIG.inquiryMessage)}`;
+<section class="kids" id="kids">
+  <div class="pet" aria-hidden="true"><img src="img/m_body.webp" loading="lazy" alt=""><div class="hd"><img src="img/m_head.webp" loading="lazy" alt=""><div class="ey"><img src="img/m_pup0.webp" loading="lazy" alt=""><img src="img/m_pup1.webp" loading="lazy" alt=""></div></div></div>
+  <h2>أعمال <span class="ext">الشباب</span> طلعوا أشطر مني</h2>
+  <p class="sub">شغل طلاب الكورس. بينزّلوا تصميماتهم في الجروب، وبيتردّ عليهم بالتعديلات.</p>
+  <ul class="wall"><li><button class="zoom" aria-label="كبّر: تصميم طالب: مغامرة ماينكرافت"><img src="img/t1-720.webp" srcset="img/t1-720.webp 720w,img/t1-1280.webp 1280w" sizes="(max-width:860px) 100vw,46vw" data-big="img/t1-1280.webp" width="1280" height="720" loading="lazy" alt="تصميم طالب: مغامرة ماينكرافت"></button></li><li><button class="zoom" aria-label="كبّر: تصميم طالب: لاعب سلة بيطير"><img src="img/t0-720.webp" srcset="img/t0-720.webp 720w,img/t0-1280.webp 1280w" sizes="(max-width:860px) 46vw,23vw" data-big="img/t0-1280.webp" width="1280" height="720" loading="lazy" alt="تصميم طالب: لاعب سلة بيطير"></button></li><li><button class="zoom" aria-label="كبّر: تصميم طالب: هجوم الأخطبوط"><img src="img/t2-720.webp" srcset="img/t2-720.webp 720w,img/t2-1280.webp 1280w" sizes="(max-width:860px) 46vw,23vw" data-big="img/t2-1280.webp" width="1280" height="720" loading="lazy" alt="تصميم طالب: هجوم الأخطبوط"></button></li><li><button class="zoom" aria-label="كبّر: تصميم طالب: لعبة الحبار"><img src="img/t3-720.webp" srcset="img/t3-720.webp 720w,img/t3-1280.webp 1280w" sizes="(max-width:860px) 46vw,23vw" data-big="img/t3-1280.webp" width="1280" height="720" loading="lazy" alt="تصميم طالب: لعبة الحبار"></button></li><li><button class="zoom" aria-label="كبّر: تصميم طالب: راسب في الامتحان"><img src="img/t4-720.webp" srcset="img/t4-720.webp 720w,img/t4-1280.webp 1280w" sizes="(max-width:860px) 46vw,23vw" data-big="img/t4-1280.webp" width="1280" height="720" loading="lazy" alt="تصميم طالب: راسب في الامتحان"></button></li><li><button class="zoom" aria-label="كبّر: تصميم طالب: معركة التنين"><img src="img/t5-720.webp" srcset="img/t5-720.webp 720w,img/t5-1280.webp 1280w" sizes="(max-width:860px) 46vw,23vw" data-big="img/t5-1280.webp" width="1280" height="720" loading="lazy" alt="تصميم طالب: معركة التنين"></button></li><li><button class="zoom" aria-label="كبّر: تصميم طالب: مدمن"><img src="img/t6-720.webp" srcset="img/t6-720.webp 720w,img/t6-1280.webp 1280w" sizes="(max-width:860px) 46vw,23vw" data-big="img/t6-1280.webp" width="1280" height="720" loading="lazy" alt="تصميم طالب: مدمن"></button></li><li><button class="zoom" aria-label="كبّر: تصميم طالب: مراجعة ليالي الامتحان"><img src="img/t7-720.webp" srcset="img/t7-720.webp 720w,img/t7-1280.webp 1280w" sizes="(max-width:860px) 46vw,23vw" data-big="img/t7-1280.webp" width="1280" height="720" loading="lazy" alt="تصميم طالب: مراجعة ليالي الامتحان"></button></li><li><button class="zoom" aria-label="كبّر: تصميم طالب: ليش يعتزلون"><img src="img/t8-720.webp" srcset="img/t8-720.webp 720w,img/t8-1280.webp 1280w" sizes="(max-width:860px) 46vw,23vw" data-big="img/t8-1280.webp" width="1280" height="720" loading="lazy" alt="تصميم طالب: ليش يعتزلون"></button></li></ul>
+</section>
 
-      document.querySelectorAll('.js-enroll-btn').forEach(btn => {
-        btn.setAttribute('href', enrollUrl);
-        btn.setAttribute('target', '_blank');
-        btn.setAttribute('rel', 'noopener');
-      });
+<section class="sec" id="learn">
+  <h2>هتمشي على خمس <span class="ext">خطوات</span></h2>
+  <p class="sub">80 درس في حوالي 18 ساعة. دوس على أي خطوة تشوفها من جوه.</p>
+  <div id="steps"><div class="stp on"><button aria-expanded="true"><i>1</i><span>البداية من الصفر</span><small>15 درس</small></button><div class="pan"><div><div class="in"><div class="clip"><video data-src="video/l1.mp4" poster="img/l1.webp" muted loop playsinline preload="none" width="1024" height="576" aria-label="لقطات متسرّعة من درس الماسك في فوتوشوب"></video><button>شغّل</button></div><div><p>مش محتاج تكون فتحت فوتوشوب قبل كده. هتبدأ بالأدوات والقص والألوان، وتفهم الثمنيل الحلو حلو ليه.</p><details><summary>شوف أسماء الدروس</summary><ul class="less"><li><span>ليه لازم تتخصص في مجال معين</span><time>5:47</time></li><li><span>تعريف الصور المصغرة وأهميتها</span><time>3:09</time></li><li><span>عناصر التصميم: الخطوط</span><time>8:57</time></li><li><span>عناصر التصميم: الأشكال</span><time>5:19</time></li><li><span>إزاي تختار الألوان الصح في التصميم</span><time>11:40</time></li><li><span>فوتوشوب من الصفر، على جزئين</span><time>10:58</time></li><li><span>الماسك في فوتوشوب ببساطة</span><time>9:30</time></li><li><span>قص الصور في فوتوشوب بسهولة</span><time>5:39</time></li><li><span>اختيار حجم الشخص المناسب في التصميم</span><time>5:05</time></li><li><span>كاميرا رو فلتر، شرح أسراره</span><time>18:56</time></li><li><span>أشهر مواقع الذكاء الاصطناعي للمصممين</span><time>12:50</time></li><li><span>البرومبت الصح: فهم الإضاءة</span><time>12:34</time></li><li><span>البرومبت الصح: زوايا الكاميرا</span><time>7:35</time></li><li><span>أنواع الخطوط اللي هترفع شغلك</span><time>7:43</time></li><li><span>أساسيات الإليستريتور</span><time>5:36</time></li></ul></details><button class="nxt">الخطوة 2: تطوير المهارة</button></div></div></div></div></div>
+<div class="stp"><button aria-expanded="false"><i>2</i><span>تطوير المهارة</span><small>27 درس</small></button><div class="pan"><div><div class="in"><div class="clip"><video data-src="video/l5.mp4" poster="img/l5.webp" muted loop playsinline preload="none" width="1024" height="576" aria-label="لقطات متسرّعة من درس أي بوز بالـ AI"></video><button>شغّل</button></div><div><p>الإضاءة، الريتاتش، الكتابة، وأدوات الـ AI اللي بتغيّر البوز واللبس في دقايق.</p><details><summary>شوف أسماء الدروس</summary><ul class="less"><li><span>إزاي تعمل تايبو يشد العين</span><time>22:37</time></li><li><span>تأثير 3D بالذكاء الاصطناعي</span><time>11:10</time></li><li><span>تكست إفكت احترافي</span><time>24:50</time></li><li><span>رسم الإضاءة والتحكم في الضوء والظل</span><time>22:39</time></li><li><span>ريتاتش احترافي: البشرة والتفاصيل</span><time>25:52</time></li><li><span>أسرار الـ Blend Modes</span><time>25:55</time></li><li><span>كاميرا رو، المستوى التاني</span><time>29:16</time></li><li><span>أسرار الريتاتش الاحترافي</span><time>14:53</time></li><li><span>تجيب الصورة اللي على مزاجك بالـ AI</span><time>2:14</time></li><li><span>تغيير ألوان الملابس ببساطة</span><time>0:59</time></li><li><span>الإضاءة سر قوة التصميم</span><time>3:47</time></li><li><span>دمج وإضافة العناصر جوه التصميم</span><time>1:48</time></li><li><span>ريتاتش ولمسات أخيرة</span><time>3:35</time></li><li><span>حل مشاكل قص الصور بالـ AI</span><time>8:07</time></li><li><span>تحديثات فوتوشوب 2025</span><time>14:22</time></li><li><span>مواقع AI مجانية هتسرّع شغلك</span><time>10:37</time></li><li><span>تغيير وضعية الجسم لأي بوز</span><time>10:09</time></li><li><span>تغيير لبس أي شخص</span><time>8:45</time></li><li><span>تكست إفكت بالـ AI</span><time>8:33</time></li><li><span>ليه مش لازم تخاف من الـ AI</span><time>12:35</time></li><li><span>دليل أدوات الـ AI اللي تهمك في التصميم</span><time>9:56</time></li><li><span>سر البرومبت، مع تطبيق عملي</span><time>15:25</time></li><li><span>أفضل مواقع AI مجانية للثمنيل</span><time>11:54</time></li><li><span>تحديث فوتوشوب 2026</span><time>8:11</time></li><li><span>استخدام مودل Nano Banana 2</span><time>4:59</time></li><li><span>أي بوز بالـ AI، شرح عملي من الصفر</span><time>15:11</time></li><li><span>تثبيت ملامح الشخصية بالـ AI</span><time>8:03</time></li></ul></details><button class="nxt">الخطوة 3: تصميمات احترافية</button></div></div></div></div></div>
+<div class="stp"><button aria-expanded="false"><i>3</i><span>تصميمات احترافية</span><small>16 درس</small></button><div class="pan"><div><div class="in"><div class="clip"><video data-src="video/l3.mp4" poster="img/l3.webp" muted loop playsinline preload="none" width="1024" height="576" aria-label="لقطات متسرّعة من درس ثمنيل مراجعة للمدرسين"></video><button>شغّل</button></div><div><p>تصميمات كاملة: تحديات، مدرسين، وثائقي، ريلز، وستايل القنوات الكبيرة.</p><details><summary>شوف أسماء الدروس</summary><ul class="less"><li><span>صورة مصغرة بستايل أبو فلة</span><time>31:56</time></li><li><span>صورة مصغرة على طريقة الدحيح</span><time>19:16</time></li><li><span>إزاي تصمم ثمنيل ريلز: ألوان وخط وصورة</span><time>22:02</time></li><li><span>تطبيق: ثمنيل مراجعة للمدرسين</span><time>21:26</time></li><li><span>ثمنيل لمستر محمد صلاح خطوة بخطوة</span><time>18:40</time></li><li><span>ثمنيل المدرسين: تعديل الجسم من الصفر</span><time>14:56</time></li><li><span>إزاي تعمل ثمنيل بشكل سينمائي</span><time>11:13</time></li><li><span>يعني إيه تكوين، وتستخدمه إزاي</span><time>11:06</time></li><li><span>أشهر قواعد التكوين</span><time>8:27</time></li><li><span>إزاي تذاكر ستايل MrBeast صح</span><time>1:06</time></li><li><span>ثمنيل زي قناة اقتصاد الكوكب</span><time>19:37</time></li><li><span>أنواع الثمنيل، وإمتى تختار كل نوع</span><time>23:39</time></li><li><span>ثمنيل MrBeast بفوتوشوب وبلندر</span><time>36:49</time></li><li><span>أسرار الثمنيل البسيط بأقل عناصر</span><time>13:21</time></li><li><span>ثمنيل أبو فلة، مستوى متقدم</span><time>13:22</time></li><li><span>شخصيات تاريخية بستايل سينمائي</span><time>9:20</time></li></ul></details><button class="nxt">الخطوة 4: التعامل مع العملاء</button></div></div></div></div></div>
+<div class="stp"><button aria-expanded="false"><i>4</i><span>التعامل مع العملاء</span><small>6 دروس</small></button><div class="pan"><div><div class="in"><div class="clip"><img src="img/b-phone-720.webp" srcset="img/b-phone-720.webp 720w,img/b-phone-1280.webp 1280w" sizes="(max-width:860px) 100vw,52vw" width="1280" height="720" loading="lazy" alt="ثمنيل احجز من البيت من تطبيقات المستوى 3"></div><div><p>إزاي توصل لأول عميل، وتفهم هو عايز إيه، وتعرض شغلك على Behance بشكل يخلّيه يثق فيك.</p><details><summary>شوف أسماء الدروس</summary><ul class="less"><li><span>إزاي تجيب أفكار وتفهم البريف من العميل</span><time>12:01</time></li><li><span>إزاي توصل لأول عميل وتقنعه بشغلك</span><time>19:06</time></li><li><span>رحلتي مع العميل، وطلوع فكرة التصميم</span><time>4:08</time></li><li><span>أسرار Behance: إزاي تعرض شغلك</span><time>9:02</time></li><li><span>أسرار Behance: إزاي تقدّم مشروعك باحتراف</span><time>21:15</time></li><li><span>الفرق بين المصمم والـ AI، وليه السوق محتاجك</span><time>9:39</time></li></ul></details><button class="nxt">الخطوة 5: التدريب العملي</button></div></div></div></div></div>
+<div class="stp"><button aria-expanded="false"><i>5</i><span>التدريب العملي</span><small>16 درس</small></button><div class="pan"><div><div class="in"><div class="clip"><video data-src="video/l4.mp4" poster="img/l4.webp" muted loop playsinline preload="none" width="1024" height="576" aria-label="لقطات متسرّعة من درس تطبيق MrBeast"></video><button>شغّل</button></div><div><p>هتنزّل نفس الصور اللي في الدرس، وتبني التصميم من الصفر مع الشرح خطوة بخطوة.</p><details><summary>شوف أسماء الدروس</summary><ul class="less"><li><span>تصميم صورة مصغرة كاملة، الجزء الأول</span><time>29:24</time></li><li><span>تصميم صورة مصغرة كاملة، الجزء الثاني</span><time>39:07</time></li><li><span>تطبيق ثمنيل ريلز، وتجيب الأفكار منين</span><time>23:47</time></li><li><span>تطبيق ستايل الترند في ثمنيل الريلز</span><time>17:19</time></li><li><span>تطبيق ثمنيل ريلز خطوة بخطوة</span><time>14:10</time></li><li><span>تصميم خطوة بخطوة وتعديل وضعية الجسم</span><time>4:49</time></li><li><span>تطبيق متقدم: ثمنيل محمد صلاح، الجزء الأول</span><time>11:41</time></li><li><span>تطبيق متقدم: ثمنيل محمد صلاح، الجزء الثاني</span><time>18:38</time></li><li><span>تطبيق MrBeast: ترتيب العناصر</span><time>12:11</time></li><li><span>تطبيق MrBeast: احتراف التنفيذ</span><time>11:46</time></li><li><span>تطبيق MrBeast: احترف التصميم</span><time>15:41</time></li><li><span>تطبيق MrBeast: تقفيل التصميم</span><time>20:59</time></li><li><span>إزاي عملت ثمنيل تحدي، خطوة بخطوة</span><time>8:32</time></li><li><span>رد على أسئلة المشتركين</span><time>11:45</time></li><li><span>تطبيق: ثمنيل من الصفر بالـ AI</span><time>8:22</time></li><li><span>من صفر لثمنيل احترافي بـ Nano Banana Pro</span><time>10:35</time></li></ul></details><a class="nxt" href="#pay">جاهز؟ احجز مكانك</a></div></div></div></div></div>
+</div>
+</section>
 
-      const inquiryBtn = document.getElementById('floatingInquiryBtn');
-      if (inquiryBtn) inquiryBtn.setAttribute('href', inquiryUrl);
+<section class="sec watch" id="watch">
+  <div>
+    <h2>جرّب حلقة <span class="ext">مجانًا</span></h2>
+    <p class="sub">شوف طريقة الشرح بنفسك قبل ما تدفع أي حاجة.</p>
+    <ul id="eps">
+      <li><button data-v="Lvn6xiN6dPA" aria-pressed="true">إزاي تعمل ثمنيل أبو فلة<span>11:39 دقيقة</span></button></li>
+      <li><button data-v="_jrbfBa7pQw" aria-pressed="false">ثمنيل مدرسين من الصفر<span>9:57 دقيقة</span></button></li>
+      <li><button data-v="imC2PPLlh9g" aria-pressed="false">بث كامل: ثمنيل بستايل MrBeast<span>ساعة و40 دقيقة</span></button></li>
+    </ul>
+  </div>
+  <div class="screen" id="screen"><button aria-label="شغّل حلقة إزاي تعمل ثمنيل أبو فلة"><i></i></button></div>
+</section>
 
-      document.querySelectorAll('.cfg-current-price').forEach(el => el.textContent = CONFIG.currentPrice);
-      document.querySelectorAll('.cfg-old-price').forEach(el => el.textContent = CONFIG.oldPrice);
-      document.querySelectorAll('.cfg-currency').forEach(el => el.textContent = CONFIG.currency);
+<section class="me" id="ibrahim">
+  <div>
+    <h2>أنا إبراهيم <span class="ext">بخيت</span></h2>
+    <p>مصمم ثمنيلات بخبرة أكتر من 6 سنين. أنا اللي بشرحلك كل درس، وأنا اللي بشوف تصميمك وأقولك يتظبط إزاي.</p>
+    <div class="soc"><a href="https://www.youtube.com/@Ibrahem_Bakheet" target="_blank" rel="noopener">يوتيوب</a><a href="https://www.instagram.com/ibrahem_bakheet/" target="_blank" rel="noopener">إنستجرام</a><a href="https://www.facebook.com/hema.pro.161/" target="_blank" rel="noopener">فيسبوك</a><a href="https://www.linkedin.com/in/ibrahem-bakheet-%E2%9C%AA-889920217/" target="_blank" rel="noopener">لينكدإن</a></div>
+  </div>
+  <img src="img/me-1400.webp" srcset="img/me-800.webp 800w,img/me-1400.webp 1400w" sizes="(max-width:860px) 100vw,50vw" width="1400" height="1400" loading="lazy" alt="إبراهيم بخيت بقميص أزرق">
+</section>
 
-      const guaranteeBox = document.getElementById('guaranteeBox');
-      if (guaranteeBox) guaranteeBox.textContent = CONFIG.guaranteeText;
+<section class="price" id="pay">
+  <h2>احجز مكانك في <span class="ext">الكورس</span></h2>
+  <div class="tickw"><div class="pet" aria-hidden="true"><img src="img/m_body.webp" loading="lazy" alt=""><div class="hd"><img src="img/m_head.webp" loading="lazy" alt=""><div class="ey"><img src="img/m_pup0.webp" loading="lazy" alt=""><img src="img/m_pup1.webp" loading="lazy" alt=""></div></div></div><div class="tick">
+    <div>
+      <div class="now"><bdi data-egp>1,000</bdi><span>جنيه</span></div>
+      <div class="was" data-offer><s>5,000 جنيه</s><b>وفّرت 4,000 جنيه</b></div>
+      <p class="lim" data-offer><b data-seats>لأول 10 أشخاص بس</b><span>بعدهم السعر يرجع 5,000 جنيه</span></p>
+      <ul class="gets"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span>80 درس، حوالي 18 ساعة</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span>ملفات وصور كل التطبيقات</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span>مكتبة صور يوتيوبرز تتدرّب عليها</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span>جروب متابعة وتعديل على شغلك</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span>الكورس معاك مدى الحياة</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span>أي درس جديد ينزلك من غير فلوس</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span>بتدفع مرة واحدة بس</span></li></ul>
+    </div>
+    <div class="pay">
+      <h3>ادفع، وابعت الوصل</h3>
+      <div class="meth" id="meth" role="group" aria-label="طريقة الدفع"><button data-m="vf" aria-pressed="true">فودافون كاش</button><button data-m="pp" aria-pressed="false">PayPal</button></div>
+      <div class="go"><b>1</b><div><span id="how">حوّل <strong>1,000 جنيه</strong> على الرقم ده</span><div class="num"><bdi id="acc">01025199409</bdi><button class="copy" id="copy" aria-live="polite">انسخ</button></div><small id="fee">فودافون كاش بتاخد من محفظتك رسوم تحويل بسيطة (حوالي 20 جنيه) فوق المبلغ.</small></div></div>
+      <div class="go"><b>2</b><div>ابعت صورة التحويل على واتساب<a class="btn" id="send" href="https://wa.me/201025199409?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85%D8%8C%20%D8%AD%D9%88%D9%91%D9%84%D8%AA%201%2C000%20%D8%AC%D9%86%D9%8A%D9%87%20%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86%20%D9%83%D8%A7%D8%B4%20%D8%B9%D9%84%D9%89%20%D8%B1%D9%82%D9%85%2001025199409%20%D9%84%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D9%83%D9%88%D8%B1%D8%B3%20Thumbnail%20Master.%0A%D8%AF%D9%8A%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AD%D9%88%D9%8A%D9%84%3A" target="_blank" rel="noopener">حوّلت، ابعت الوصل</a><small>هيفتح واتساب برسالة جاهزة. ارفق صورة التحويل ودوس إرسال.</small></div></div>
+      <div class="go"><b>3</b><div>اشتراكك يتفعّل، وتدخل قناة الدروس وجروب المتابعة</div></div>
+      <a class="ask" href="https://wa.me/201025199409?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84%20%D8%B9%D9%86%20%D9%83%D9%88%D8%B1%D8%B3%20Thumbnail%20Master%20%D9%82%D8%A8%D9%84%20%D9%85%D8%A7%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%3A" target="_blank" rel="noopener">عندي سؤال قبل ما أدفع</a>
+    </div>
+  </div></div>
+</section>
 
-      if (Array.isArray(CONFIG.testimonials)) {
-        CONFIG.testimonials.forEach((student, idx) => {
-          const nameEl = document.querySelector(`.js-student-name-${idx}`);
-          const roleEl = document.querySelector(`.js-student-role-${idx}`);
-          const avatarEl = document.querySelector(`.js-student-avatar-${idx}`);
-          if (nameEl && student.name) nameEl.textContent = student.name;
-          if (roleEl && student.role) roleEl.textContent = student.role;
-          if (avatarEl && student.avatar) avatarEl.src = student.avatar;
-        });
-      }
+<section class="sec faq" id="faq">
+  <h2>أسئلة بتيجي على <span class="ext">بالك</span></h2>
+  <div><details data-offer><summary>العرض ده لحد إمتى؟</summary><p>لأول 10 أشخاص يحوّلوا ويبعتوا الوصل. بعدهم السعر يرجع 5,000 جنيه.</p></details><details open><summary>عمري ما فتحت فوتوشوب، ينفع؟</summary><p>أيوه. أول 15 درس أساسيات، وفيهم درس اسمه «فوتوشوب من الصفر». بعدها كل حاجة بتتبني على اللي قبلها.</p></details><details><summary>الكورس بيوصلني إزاي؟</summary><p>على قناة تليجرام خاصة بالمشتركين. بعد ما تبعت الوصل بتتضاف ليها ولجروب المتابعة، وترجع لأي درس في أي وقت.</p></details><details><summary>محتاج جهاز وبرامج إيه؟</summary><p>جهاز بيشغّل فوتوشوب عادي يكفي. ومعاه إليستريتور في دروس الكتابة، وأدوات الـ AI أغلبها بيشتغل من المتصفح.</p></details><details><summary>لو وقفت في خطوة؟</summary><p>ابعت تصميمك في الجروب واسأل، وهيترد عليك بالحل.</p></details><details><summary>هلاقي شغل بعد الكورس؟</summary><p>محدش يقدر يضمنلك ده. اللي هتاخده دروس عن أول عميل وفهم طلبه وعرض شغلك، والباقي على تدريبك.</p></details></div>
+</section>
+</main>
+<footer><span>كورس Thumbnail Master، إبراهيم بخيت، 2026</span><span>أسماء القنوات وشعاراتها ملك أصحابها، ووجودها هنا مش معناه إنها شريكة في الكورس.</span></footer>
 
-      const marqueeTrack = document.getElementById('marqueeTrack');
-      if (marqueeTrack && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        marqueeTrack.innerHTML += marqueeTrack.innerHTML;
-      }
+<div class="stick" id="stick"><div><b><span data-egp>1,000</span> جنيه</b><span class="os" data-offer data-seats>لأول 10 أشخاص بس</span></div><a class="btn" href="#pay">اشترك</a></div>
+<dialog id="dlg" aria-label="عرض التصميم كبير"><div class="dt"><button id="dx">قفل</button></div><div class="dp"><img id="di" alt=""></div><div class="db"><button id="dprev">السابق</button><button id="dnext">التالي</button></div></dialog>
 
-      const countUpEl = document.getElementById('heroCountUp');
-      if (countUpEl) {
-        const targetVal = parseInt(CONFIG.currentPrice, 10) || 2000;
-        let startTimestamp = null;
-        const duration = 1200;
-
-        function step(timestamp) {
-          if (!startTimestamp) startTimestamp = timestamp;
-          const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-          const easeProgress = progress * (2 - progress);
-          const currentVal = Math.floor(easeProgress * targetVal);
-          countUpEl.textContent = currentVal.toLocaleString();
-          if (progress < 1) {
-            window.requestAnimationFrame(step);
-          } else {
-            countUpEl.textContent = targetVal.toLocaleString();
-          }
-        }
-        window.requestAnimationFrame(step);
-      }
-
-      let targetDate = new Date(CONFIG.offerEndDate).getTime();
-      if (isNaN(targetDate) || targetDate <= Date.now()) {
-        targetDate = Date.now() + (3 * 24 * 60 * 60 * 1000);
-      }
-
-      function updateCompactCountdown() {
-        const diff = Math.max(0, targetDate - Date.now());
-        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-        const m = Math.floor((diff / 1000 / 60) % 60);
-        const s = Math.floor((diff / 1000) % 60);
-
-        const pad = n => String(n).padStart(2, '0');
-        const timeStr = `${pad(d)}:${pad(h)}:${pad(m)}:${pad(s)}`;
-        
-        const cdEl = document.getElementById('compactCd');
-        if (cdEl) cdEl.textContent = timeStr;
-      }
-      updateCompactCountdown();
-      setInterval(updateCompactCountdown, 1000);
-
-      const imageModal = document.getElementById('imageModal');
-      const modalImage = document.getElementById('modalImage');
-      const closeImageModal = document.getElementById('closeImageModal');
-
-      document.addEventListener('click', e => {
-        const img = e.target.closest('.clickable-image');
-        if (img) {
-          modalImage.src = img.src;
-          imageModal.classList.add('active');
-        }
-      });
-
-      closeImageModal.addEventListener('click', () => imageModal.classList.remove('active'));
-      imageModal.addEventListener('click', e => {
-        if (e.target === imageModal) imageModal.classList.remove('active');
-      });
-
-      document.querySelectorAll('.faq-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const answer = btn.nextElementSibling;
-          const icon = btn.querySelector('.fa-plus');
-          const isOpen = !!answer.style.maxHeight;
-
-          document.querySelectorAll('.faq-answer').forEach(a => a.style.maxHeight = null);
-          document.querySelectorAll('.faq-btn .fa-plus').forEach(i => i.classList.remove('rot'));
-
-          if (!isOpen) {
-            answer.style.maxHeight = answer.scrollHeight + 'px';
-            if (icon) icon.classList.add('rot');
-          }
-        });
-      });
-
-      const revealObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.1 });
-
-      document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-      const heroEl = document.getElementById('hero');
-      const pricingEl = document.getElementById('pricing');
-      const stickyBar = document.getElementById('stickyMobileBar');
-
-      let heroVisible = true;
-      let pricingVisible = false;
-
-      function toggleStickyBar() {
-        if (!heroVisible && !pricingVisible) {
-          stickyBar.classList.remove('translate-y-full', 'opacity-0', 'pointer-events-none');
-        } else {
-          stickyBar.classList.add('translate-y-full', 'opacity-0', 'pointer-events-none');
-        }
-      }
-
-      const stickyObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.target === heroEl) heroVisible = entry.isIntersecting;
-          if (entry.target === pricingEl) pricingVisible = entry.isIntersecting;
-        });
-        toggleStickyBar();
-      }, { threshold: 0.15 });
-
-      if (heroEl) stickyObserver.observe(heroEl);
-      if (pricingEl) stickyObserver.observe(pricingEl);
-    })();
-  </script>
+<script src="js/settings.js"></script>
+<script src="js/base.js"></script>
+<script src="js/1-hero.js"></script>
+<script src="js/2-designs.js"></script>
 </body>
 </html>
