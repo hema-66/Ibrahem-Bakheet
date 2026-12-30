@@ -33,14 +33,14 @@ if(!calm)addEventListener('pointermove',e=>all('.hd').forEach(q=>{const r=q.getB
   all('.ey img',q).forEach(p=>p.style.transform=`translate(${dx/d*17*s}px,${Math.max(-.3,dy/d)*14*s}px)`)}),{passive:true});
 
 /* العرض */
-const left=CFG.seats,price=left>0?CFG.offer:CFG.full,fill=s=>s.replace('{egp}',price.egp).replace('{usd}',price.usd);
+const left=CFG.seats,price=left>0?CFG.offer:CFG.full,fill=s=>s.replace(/\{(\w+)\}/g,(_,k)=>price[k]);
 all('[data-egp]').forEach(e=>e.textContent=price.egp);
 all('[data-offer]').forEach(e=>e.hidden=left<1);
 if(left>0&&left<10){const t=left==1?'فاضل مكان واحد بسعر العرض':left==2?'فاضل مكانين بسعر العرض':`فاضل ${left} أماكن بسعر العرض`;all('[data-seats]').forEach(e=>e.textContent=t)}
 
 /* الدفع */
 const mb=[...$('meth').children];
-const method=k=>{const m=CFG[k];$('how').innerHTML=fill(m.how);$('acc').textContent=m.acc;$('fee').textContent=m.fee;$('send').href=`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(fill(m.msg))}`};
+const method=k=>{const m=CFG[k];$('how').innerHTML=fill(m.how);$('acc').textContent=m.acc;$('fee').textContent=fill(m.fee);$('send').href=`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(fill(m.msg))}`};
 mb.forEach(b=>b.onclick=()=>{press(mb,b);method(b.dataset.m)});method('vf');
 $('copy').onclick=async()=>{const b=$('copy'),t=$('acc').textContent;let ok=true;
   try{await navigator.clipboard.writeText(t)}catch{const x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;opacity:0';document.body.append(x);x.select();ok=document.execCommand('copy');x.remove()}
