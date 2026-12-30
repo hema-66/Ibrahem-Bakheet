@@ -1,0 +1,31 @@
+/* ===== الجزء 1: أول الصفحة (طبقات التصميم) ===== */
+.stage{max-height:calc(100vh - 232px)}
+.stage img{will-change:transform}
+.read{align-items:center;justify-content:space-between;gap:12px 32px}
+.read b{display:block;line-height:1.4}
+
+/* لوحة الطبقات */
+.lyr{display:flex;gap:10px}
+.lyr button{display:grid;justify-items:center;gap:4px;width:84px;font-size:15px;line-height:1.35;font-weight:500;color:var(--txt);transition:color .25s,opacity .25s}
+.lyr i{position:relative;display:grid;place-items:center;width:64px;height:52px;border-radius:14px;overflow:hidden;background:#eaf1ff;box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .25s,scale .35s var(--ease)}
+.lyr i::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 3px var(--blue);transition:opacity .25s}
+.lyr img{max-width:52px;max-height:42px;width:auto;height:auto;transition:opacity .25s,filter .25s}
+.lyr [data-l="0"] img{max-width:none;max-height:none;width:100%;height:100%;object-fit:cover}
+.lyr svg{width:28px;height:28px;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+.lyr button:hover i{scale:1.07}
+.lyr button:active i{scale:.94}
+.lyr [aria-pressed=true]{color:var(--ink)}
+.lyr [aria-pressed=false] i::after{opacity:0}
+.lyr [aria-pressed=false] img,.lyr [aria-pressed=false] svg{opacity:.35;filter:grayscale(1)}
+.lyr [aria-pressed=false] span{text-decoration:line-through}
+
+/* نطّة صغيرة بعد ما التصميم يكمل، عشان الطالب يعرف إنها بتتداس */
+.lyr.hi i{animation:hop .6s var(--ease) calc(var(--n)*90ms)}
+@keyframes hop{40%{transform:translateY(-10px)}}
+
+@media(max-width:860px){
+ .read{display:block}
+ .lyr{justify-content:space-between;gap:6px;margin-top:14px}
+ .lyr button{width:auto;flex:1}
+ .lyr i{width:100%;max-width:72px;height:50px}
+}
